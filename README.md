@@ -10,7 +10,7 @@ Assignments: TP1–TP8 supplied by the course instructor. MERN reference: [Fatma
 
 | Module | Source | Status |
 | --- | --- | --- |
-| TP1 recipes | [TastyMoments](https://github.com/bassem-ch007/TastyMoments) | Migrated into apps/tp1; exercise 3 only; exercises 1, 2 and 4 still need coverage |
+| TP1 recipes | [TastyMoments](https://github.com/bassem-ch007/TastyMoments) | Migrated into apps/tp1; all four exercises implemented (exercise 3 preserved) |
 | TP2 football | [FIFA-App](https://github.com/bassem-ch007/FIFA-App) | Migrated into apps/tp2; exercises 1–4 |
 | TP3 food | [food-app](https://github.com/bassem-ch007/food-app) | Migrated into apps/tp3; assignment features intact |
 | Extra demo | [Instagram-Reels](https://github.com/bassem-ch007/Instagram-Reels) | Static visual prototype; not a numbered TP |
@@ -21,7 +21,7 @@ Original repositories remain untouched. Migrate rather than rewrite.
 
 1. TP1–TP3 migrated with source and image assets (shared npm workspace dependency installation; original per-app lockfiles not copied). Additional Reels demo is still in its source repository. Complete outstanding TP1 exercises.
 2. Implement Travel Destinations once for TP4 (Hooks + React-Bootstrap modal) and TP5 (React Router 6.3.0); expose links from both modules.
-3. Build TP6 Game Library with Redux Toolkit CRUD.
+3. TP6 Game Library built with Redux Toolkit CRUD and filters.
 4. Build TP7 ContactBook with Axios and JSONPlaceholder.
 5. Build TP8 Express and EJS separately from frontend bundles.
 6. Adapt the instructor's MERN project with secure environment variables and robust API error handling.

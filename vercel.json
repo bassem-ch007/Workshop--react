@@ -22,6 +22,10 @@
     {
       "source": "/tp5/:path*",
       "destination": "/tp5/index.html"
+    },
+    {
+      "source": "/tp6/:path*",
+      "destination": "/tp6/index.html"
     }
   ]
 }

@@ -22,7 +22,7 @@ jobs:
       - run: npm run build
       - name: Verify static site outputs and local images
         run: |
-          for app in tp1 tp2 tp3 tp4 tp5; do test -f "dist/$app/index.html"; done
+          for app in tp1 tp2 tp3 tp4 tp5 tp6; do test -f "dist/$app/index.html"; done
           test -f dist/index.html
           test -f dist/tp1/logo.png
           test -f dist/tp1/search.png

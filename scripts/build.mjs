@@ -10,6 +10,7 @@ for (const [workspace, targets] of [
   ['@workshop/tp2', ['tp2']],
   ['@workshop/tp3', ['tp3']],
   ['@workshop/travel', ['tp4', 'tp5']],
+  ['@workshop/tp6', ['tp6']],
 ]) {
   for (const target of targets) {
     execFileSync(npm, ['run', 'build', '-w', workspace, '--', '--base', `/${target}/`, '--outDir', `../../dist/${target}`], {
