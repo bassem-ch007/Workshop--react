@@ -1,257 +1,48 @@
-import {
-  Navbar,
-  Nav,
-  Container,
-  Carousel,
-  Card,
-  Row,
-  Col,
-  Button
-} from 'react-bootstrap'
-
+import { useState } from 'react'
+import StudentSpace from './exercises/StudentSpace.jsx'
+import MiniStore from './exercises/MiniStore.jsx'
+import TastyMoments from './TastyMoments.jsx'
 import './App.css'
+import './workshop.css'
 
+const exerciseOptions = [
+  { id: '1', title: 'Student profile', description: 'JSX + CSS' },
+  { id: '2', title: 'Components', description: 'Header · Info · Footer' },
+  { id: '3', title: 'Tasty Moments', description: 'React-Bootstrap' },
+  { id: '4', title: 'Mini Store', description: 'Carousel + Cards' },
+]
 
-// Navbar component
-function NavigationBar() {
+export default function App() {
+  const params = new URLSearchParams(window.location.search)
+  const requested = params.get('ex')
+  const [exercise, setExercise] = useState(exerciseOptions.some(item => item.id === requested) ? requested : '3')
+
+  function selectExercise(next) {
+    setExercise(next)
+    const url = new URL(window.location.href)
+    url.searchParams.set('ex', next)
+    window.history.replaceState(null, '', url)
+  }
+
   return (
-    <Navbar bg="dark" variant="dark">
-      <Container className="nav-container">
-
-        {/* Logo + Application name */}
-        <div className="brand">
-          <img
-            src={`${import.meta.env.BASE_URL}logo.png`}
-            alt="Tasty Moments logo"
-            className="logo-image"
-          />
-
-          <Navbar.Brand href="#">
-            Tasty Moments
-          </Navbar.Brand>
+    <div className="tp1-workshop">
+      <header className="tp1-switcher">
+        <div className="tp1-switcher-inner">
+          <a className="tp1-workshop-brand" href={import.meta.env.BASE_URL}>REACT <span>LAB / 01</span></a>
+          <nav aria-label="TP1 exercises" className="tp1-tabs">
+            {exerciseOptions.map(({ id, title, description }) => (
+              <button type="button" key={id} className={exercise === id ? 'tp1-tab active' : 'tp1-tab'} aria-current={exercise === id ? 'page' : undefined} onClick={() => selectExercise(id)}>
+                <span className="tp1-tab-number">0{id}</span>
+                <span>{title}<small>{description}</small></span>
+              </button>
+            ))}
+          </nav>
         </div>
-
-
-        {/* Navigation links */}
-        <Nav className="nav-links">
-          <Nav.Link href="#home">Home</Nav.Link>
-          <Nav.Link href="#recipes">Recipes</Nav.Link>
-          <Nav.Link href="#contact">Contact</Nav.Link>
-        </Nav>
- 
-          {/* Search + Login */}
-          <div className="nav-actions">
-
-            <Button variant="outline-light" >
-              <img
-                src={`${import.meta.env.BASE_URL}search.png`}
-                alt="Search"
-                className="search-icon"
-              />
-            </Button>
-
-            <Button variant="outline-light">
-              Login
-            </Button>
-
-          </div>
-
-      </Container>
-    </Navbar>
-  )
-}
-
-
-// Hero component
-function Hero() {
-  return (
-    <section id="home" className="hero">
-      <Container>
-        <h1>Tasty Moments</h1>
-        <p>Delicious stories from around the world.</p>
-      </Container>
-    </section>
-  )
-}
-
-
-// Carousel component
-function RecipeCarousel() {
-  return (
-    <Container className="my-4">
-
-      <Carousel>
-
-        <Carousel.Item>
-          <img
-            className="d-block w-100 carousel-image"
-            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"
-            alt="Pizza"
-          />
-
-          <Carousel.Caption>
-            <h3>Delicious Pizza</h3>
-            <p>Enjoy a tasty homemade pizza.</p>
-          </Carousel.Caption>
-        </Carousel.Item>
-
-
-        <Carousel.Item>
-          <img
-            className="d-block w-100 carousel-image"
-            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601"
-            alt="Pasta"
-          />
-
-          <Carousel.Caption>
-            <h3>Fresh Pasta</h3>
-            <p>Simple and delicious pasta recipes.</p>
-          </Carousel.Caption>
-        </Carousel.Item>
-
-
-        <Carousel.Item>
-          <img
-            className="d-block w-100 carousel-image"
-            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
-            alt="Burger"
-          />
-
-          <Carousel.Caption>
-            <h3>Perfect Burger</h3>
-            <p>A delicious burger for your next meal.</p>
-          </Carousel.Caption>
-        </Carousel.Item>
-
-      </Carousel>
-
-    </Container>
-  )
-}
-
-
-// Recipes component
-function PopularRecipes() {
-  return (
-    <section id="recipes" className="recipes">
-
-      <Container>
-
-        <h2>Popular Recipes</h2>
-
-        <Row>
-
-          <Col md={4}>
-            <Card className="recipe-card">
-
-              <Card.Img
-                variant="top"
-                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"
-              />
-
-              <Card.Body>
-                <Card.Title>Italian Pizza</Card.Title>
-
-                <Card.Text>
-                  A delicious pizza with tomato, cheese and fresh ingredients.
-                </Card.Text>
-
-                <Button variant="dark">
-                  View Recipe
-                </Button>
-              </Card.Body>
-
-            </Card>
-          </Col>
-
-
-          <Col md={4}>
-            <Card className="recipe-card">
-
-              <Card.Img
-                variant="top"
-                src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601"
-              />
-
-              <Card.Body>
-                <Card.Title>Fresh Pasta</Card.Title>
-
-                <Card.Text>
-                  Easy and tasty pasta prepared with fresh ingredients.
-                </Card.Text>
-
-                <Button variant="dark">
-                  View Recipe
-                </Button>
-              </Card.Body>
-
-            </Card>
-          </Col>
-
-
-          <Col md={4}>
-            <Card className="recipe-card">
-
-              <Card.Img
-                variant="top"
-                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
-              />
-
-              <Card.Body>
-                <Card.Title>Classic Burger</Card.Title>
-
-                <Card.Text>
-                  A classic burger with a juicy steak and fresh vegetables.
-                </Card.Text>
-
-                <Button variant="dark">
-                  View Recipe
-                </Button>
-              </Card.Body>
-
-            </Card>
-          </Col>
-
-        </Row>
-
-      </Container>
-
-    </section>
-  )
-}
-
-// Footer component
-function Footer() {
-  return (
-    <footer id="contact">
-
-      <p>
-        © 2026 Tasty Moments - All rights reserved.
-      </p>
-
-    </footer>
-  )
-}
-
-
-// Main App component
-function App() {
-  return (
-    <div>
-
-      <NavigationBar />
-
-      <Hero />
-
-      <RecipeCarousel />
-
-      <PopularRecipes />
-
-      <Footer />
-
+      </header>
+      {exercise === '1' && <StudentSpace decomposed={false} />}
+      {exercise === '2' && <StudentSpace decomposed />}
+      {exercise === '3' && <TastyMoments />}
+      {exercise === '4' && <MiniStore />}
     </div>
   )
 }
-
-
-export default App
