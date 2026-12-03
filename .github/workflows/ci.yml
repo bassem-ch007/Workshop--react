@@ -7,9 +7,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Initialize SHA-256 repository
+        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
       - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
