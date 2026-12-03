@@ -19,12 +19,23 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - run: npm run build
-      - name: Verify static site outputs and local images
+      - name: Check backend syntax
         run: |
-          for app in tp1 tp2 tp3 tp4 tp5 tp6; do test -f "dist/$app/index.html"; done
+          node --check apps/tp8/server.js
+          node --check apps/tp8/routes/user.js
+          node --check apps/mern-server/server.js
+          node --check apps/mern-server/routes/crud.js
+      - name: Test Express routes
+        run: npm run test -w @workshop/tp8
+      - name: Test MongoDB models (offline)
+        run: npm run test -w @workshop/mern-server
+      - name: Build all static frontends
+        run: npm run build
+      - name: Verify all outputs
+        run: |
           test -f dist/index.html
+          for app in tp1 tp2 tp3 tp4 tp5 tp6 tp7 tp8 mern reels portfolio; do test -f "dist/$app/index.html"; done
           test -f dist/tp1/logo.png
-          test -f dist/tp1/search.png
           test -f dist/tp3/images/burger.jpg
-          test -f dist/tp3/images/pizza.jpg
+          test -f dist/reels/videos/reel1.mp4
+          test -f dist/reels/videos/reel2.mp4

@@ -1,46 +1,59 @@
-# React Workshop — FIGL3 (2026–2027)
+# React Workshop — FIGL3 2026–2027
 
-A single workspace for the eight university React/Express practical assignments, the MERN coursework project, and a final portfolio.
+Single npm-workspaces monorepo delivering eight complete university TP mini-projects, an adapted full-stack MERN project, the existing Instagram Reels prototype and a final software engineering portfolio.
 
-## Source-of-truth
+## Applications
 
-Assignments: TP1–TP8 supplied by the course instructor. MERN reference: [FatmaBenAissa/MERN-FIGL3](https://github.com/FatmaBenAissa/MERN-FIGL3).
-
-## Existing work to preserve
-
-| Module | Source | Status |
+| Project | Workspace | Primary concepts |
 | --- | --- | --- |
-| TP1 recipes | [TastyMoments](https://github.com/bassem-ch007/TastyMoments) | Migrated into apps/tp1; all four exercises implemented (exercise 3 preserved) |
-| TP2 football | [FIFA-App](https://github.com/bassem-ch007/FIFA-App) | Migrated into apps/tp2; exercises 1–4 |
-| TP3 food | [food-app](https://github.com/bassem-ch007/food-app) | Migrated into apps/tp3; assignment features intact |
-| Extra demo | [Instagram-Reels](https://github.com/bassem-ch007/Instagram-Reels) | Static visual prototype; not a numbered TP |
+| TP1 | `apps/tp1` | JSX, components, CSS, React-Bootstrap, mini store |
+| TP2 | `apps/tp2` | Props, reusable cards, `.map()`, FIFA mini app |
+| TP3 | `apps/tp3` | `useState`, category filters, favorites, themes |
+| TP4 | `apps/tp4` | Hooks, search/rating filter, add modal |
+| TP5 | `apps/tp5` | Router v6.3.0, pages, links, `useParams`, `useNavigate` |
+| TP6 | `apps/tp6` | Redux Toolkit game CRUD |
+| TP7 | `apps/tp7` | Axios, JSONPlaceholder, loading/error/retry |
+| TP8 | `apps/tp8` | Node Express router, GET/POST, Postman and EJS |
+| MERN | `apps/mern` + `apps/mern-server` | React Router, Redux, Axios, Express and MongoDB |
+| Reels | `apps/reels` | Migrated visual prototype; original two local videos |
+| Portfolio | `apps/portfolio` | React project gallery with category filters |
 
-Original repositories remain untouched. Migrate rather than rewrite.
+**TP4 and TP5 are separate projects** and maintain their own data and components. TP5 is a standalone extension of the travel concept; there is no runtime dependency on TP4.
 
-## Work plan
+## Run
 
-1. TP1–TP3 migrated with source and image assets (shared npm workspace dependency installation; original per-app lockfiles not copied). Additional Reels demo is still in its source repository. Complete outstanding TP1 exercises.
-2. Implement Travel Destinations once for TP4 (Hooks + React-Bootstrap modal) and TP5 (React Router 6.3.0); expose links from both modules.
-3. TP6 Game Library built with Redux Toolkit CRUD and filters.
-4. Build TP7 ContactBook with Axios and JSONPlaceholder.
-5. Build TP8 Express and EJS separately from frontend bundles.
-6. Adapt the instructor's MERN project with secure environment variables and robust API error handling.
-7. Build the final portfolio and host frontend routes on Vercel.
+Node.js 22+, npm. From the root:
 
-## Running locally
+```bash
+npm install
+npm run dev -w @workshop/tp4
+npm run dev -w @workshop/tp5
+npm run dev -w @workshop/tp7
+npm run dev -w @workshop/tp8
+npm run dev -w @workshop/mern
+npm run dev -w @workshop/mern-server
+npm run dev -w @workshop/portfolio
+npm run build
+```
 
-Use Node.js 22 or newer and `npm install` at the repository root. To run a single app, use `npm run dev -w @workshop/tp1`, `npm run dev -w @workshop/tp2`, or `npm run dev -w @workshop/tp3`. Run `npm run build` to generate the consolidated Vercel-compatible `dist` directory. No deployment is implied until a Vercel project is configured.
+The consolidated build produces `dist/` with a landing portal plus isolated frontend subpaths `/tp1/` through `/tp8/`, `/mern/`, `/reels/`, `/portfolio/`. `apps/tp8` is an actual Node/EJS server, while its deployed static `/tp8/` route is **only a backend overview**. Likewise, `/mern/` defaults to an **in-memory demo** unless a hosted backend is configured. These limitations are labeled rather than hidden.
 
-## Architecture
+## MERN
 
-Use npm workspaces under `apps/` and a root orchestration build. Each frontend app must support a distinct Vite `base` prefix, and the Vercel output will contain nested static SPA assets. Do not add independent frontend apps directly to the root app; avoid global CSS collisions. TP4 and TP5 share one app. TP8's Express/EJS server is a separate Node runtime; MERN requires a separate backend/database deployment.
+The reference is [FatmaBenAissa/MERN-FIGL3](https://github.com/FatmaBenAissa/MERN-FIGL3). The rebuilt models preserve original user fields (name, img, age, email, isAdmin) and product fields (nameproduct, price), with improved validation/error responses and environment-based configuration.
 
-Path targets: `/tp1/`, `/tp2/`, `/tp3/`, `/tp4/`, `/tp5/`, `/tp6/`, `/tp7/`, `/tp8/`, `/mern/`, `/reels/`, and `/portfolio/`.
+1. Start MongoDB locally.
+2. Copy `apps/mern-server/.env.example` to `apps/mern-server/.env` and set `MONGODB_URI` / CORS.
+3. Run `npm run dev -w @workshop/mern-server`.
+4. Copy `apps/mern/.env.example` to `apps/mern/.env` and set `VITE_API_URL` to the backend base.
+5. Run `npm run dev -w @workshop/mern`.
 
-## Quality requirements
+**Security:** This is an academic CRUD project and has no authentication. Do not expose unrestricted write endpoints publicly. Never commit MongoDB secrets.
 
-- Source requirements first; new libraries only when they help meet those requirements.
-- Responsive, accessible UI with loading/empty/error states where relevant.
-- ESLint and build validation in CI before deployment.
-- No committed tokens, passwords, MongoDB URIs containing credentials, or private keys.
-- Keep academic demos identifiable as demos (no fake live sports data or production APIs).
+## CI and deployment
+
+GitHub Actions builds every static application and checks the backend. The `vercel.json` deploys only the static `dist/` subtree. Backend services need separately provisioned Node hosting (and MongoDB for MERN). Vercel installation/deployment remains a user-controlled action, not implied by CI success.
+
+## Assignment compliance
+
+See [docs/requirements-audit.md](docs/requirements-audit.md) for a TP-by-TP mapping and verification boundaries. The source of truth is the eight professor TP PDFs. Original `TastyMoments`, `FIFA-App`, `food-app`, `Instagram-Reels` repositories remain untouched.

@@ -26,6 +26,26 @@
     {
       "source": "/tp6/:path*",
       "destination": "/tp6/index.html"
+    },
+    {
+      "source": "/tp7/:path*",
+      "destination": "/tp7/index.html"
+    },
+    {
+      "source": "/tp8/:path*",
+      "destination": "/tp8/index.html"
+    },
+    {
+      "source": "/mern/:path*",
+      "destination": "/mern/index.html"
+    },
+    {
+      "source": "/reels/:path*",
+      "destination": "/reels/index.html"
+    },
+    {
+      "source": "/portfolio/:path*",
+      "destination": "/portfolio/index.html"
     }
   ]
 }
