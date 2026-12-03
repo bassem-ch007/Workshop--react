@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/tp4/:path*",
+      "destination": "/tp4/index.html"
+    },
+    {
+      "source": "/tp5/:path*",
+      "destination": "/tp5/index.html"
+    }
+  ]
+}

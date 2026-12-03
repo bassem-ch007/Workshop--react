@@ -1,0 +1,17 @@
+{
+  "name": "react-workshop",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:travel": "npm run dev -w @workshop/travel",
+    "build": "node scripts/build.mjs",
+    "build:travel": "npm run build -w @workshop/travel",
+    "lint:travel": "npm run lint -w @workshop/travel"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
