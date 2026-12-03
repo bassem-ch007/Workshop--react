@@ -4,6 +4,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/tp1/:path*",
+      "destination": "/tp1/index.html"
+    },
+    {
+      "source": "/tp2/:path*",
+      "destination": "/tp2/index.html"
+    },
+    {
+      "source": "/tp3/:path*",
+      "destination": "/tp3/index.html"
+    },
+    {
       "source": "/tp4/:path*",
       "destination": "/tp4/index.html"
     },

@@ -10,22 +10,26 @@ Assignments: TP1–TP8 supplied by the course instructor. MERN reference: [Fatma
 
 | Module | Source | Status |
 | --- | --- | --- |
-| TP1 recipes | [TastyMoments](https://github.com/bassem-ch007/TastyMoments) | Existing exercise 3; verify exercises 1, 2 and 4 |
-| TP2 football | [FIFA-App](https://github.com/bassem-ch007/FIFA-App) | Existing exercises 1–4 |
-| TP3 food | [food-app](https://github.com/bassem-ch007/food-app) | Existing features match the assignment |
+| TP1 recipes | [TastyMoments](https://github.com/bassem-ch007/TastyMoments) | Migrated into apps/tp1; exercise 3 only; exercises 1, 2 and 4 still need coverage |
+| TP2 football | [FIFA-App](https://github.com/bassem-ch007/FIFA-App) | Migrated into apps/tp2; exercises 1–4 |
+| TP3 food | [food-app](https://github.com/bassem-ch007/food-app) | Migrated into apps/tp3; assignment features intact |
 | Extra demo | [Instagram-Reels](https://github.com/bassem-ch007/Instagram-Reels) | Static visual prototype; not a numbered TP |
 
 Original repositories remain untouched. Migrate rather than rewrite.
 
 ## Work plan
 
-1. Preserve and migrate existing TP1–TP3 apps (including assets and lockfile), and the optional Reels demo.
+1. TP1–TP3 migrated with source and image assets (shared npm workspace dependency installation; original per-app lockfiles not copied). Additional Reels demo is still in its source repository. Complete outstanding TP1 exercises.
 2. Implement Travel Destinations once for TP4 (Hooks + React-Bootstrap modal) and TP5 (React Router 6.3.0); expose links from both modules.
 3. Build TP6 Game Library with Redux Toolkit CRUD.
 4. Build TP7 ContactBook with Axios and JSONPlaceholder.
 5. Build TP8 Express and EJS separately from frontend bundles.
 6. Adapt the instructor's MERN project with secure environment variables and robust API error handling.
 7. Build the final portfolio and host frontend routes on Vercel.
+
+## Running locally
+
+Use Node.js 22 or newer and `npm install` at the repository root. To run a single app, use `npm run dev -w @workshop/tp1`, `npm run dev -w @workshop/tp2`, or `npm run dev -w @workshop/tp3`. Run `npm run build` to generate the consolidated Vercel-compatible `dist` directory. No deployment is implied until a Vercel project is configured.
 
 ## Architecture
 

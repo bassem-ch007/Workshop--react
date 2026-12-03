@@ -4,13 +4,18 @@ import { cpSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-// Isolated Vite builds prevent CSS, asset, and router collisions.
+// Each independent Vite application is built with its own public base path.
 for (const [workspace, targets] of [
+  ['@workshop/tp1', ['tp1']],
+  ['@workshop/tp2', ['tp2']],
+  ['@workshop/tp3', ['tp3']],
   ['@workshop/travel', ['tp4', 'tp5']],
 ]) {
   for (const target of targets) {
-    execFileSync(npm, ['run', 'build', '-w', workspace, '--', '--base', `/${target}/`, '--outDir', `../../dist/${target}`], { stdio: 'inherit', env: { ...process.env, VITE_BASE_PATH: `/${target}` } });
+    execFileSync(npm, ['run', 'build', '-w', workspace, '--', '--base', `/${target}/`, '--outDir', `../../dist/${target}`], {
+      stdio: 'inherit',
+      env: { ...process.env, VITE_BASE_PATH: `/${target}` }
+    });
   }
 }
-// Add other applications here when they are migrated or implemented.
-if (existsSync('apps/portal')) cpSync('apps/portal', 'dist', { recursive: true, filter: (path) => !path.endsWith('README.md') });
+if (existsSync('apps/portal')) cpSync('apps/portal', 'dist', { recursive: true, filter: path => !path.endsWith('README.md') });

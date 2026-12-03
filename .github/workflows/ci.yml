@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,15 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - name: Verify site assets
+      - name: Verify static site outputs and local images
         run: |
+          for app in tp1 tp2 tp3 tp4 tp5; do test -f "dist/$app/index.html"; done
           test -f dist/index.html
-          test -f dist/tp4/index.html
-          test -f dist/tp5/index.html
+          test -f dist/tp1/logo.png
+          test -f dist/tp1/search.png
+          test -f dist/tp3/images/burger.jpg
+          test -f dist/tp3/images/pizza.jpg
