@@ -5,11 +5,16 @@ import { initialDestinations } from './data.js'
 const empty = { title:'', country:'', description:'', price:'', rating:'5', image:'' }
 const defaultImage = 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=85'
 
+function RatingStars({ rating }) {
+  const value=Number(rating)
+  return <span className="rating" aria-label={`Rating ${value.toFixed(1)} out of 5`}>{Array.from({length:5},(_,index)=><span key={index} style={{color:index<Math.round(value)?'#e9ac2f':'#c8d1d9'}}>★</span>)} <small>{value.toFixed(1)}</small></span>
+}
+
 function DestinationCard({ destination }) {
   return <Col md={6} lg={4}><Card className="destination-card h-100">
     <div className="image-wrap"><Card.Img variant="top" src={destination.image || defaultImage} alt={destination.title} loading="lazy" /><span className="rating-float">⭐ {Number(destination.rating).toFixed(1)}</span></div>
     <Card.Body className="d-flex flex-column"><span className="country">{destination.country}</span><Card.Title>{destination.title}</Card.Title><Card.Text>{destination.description}</Card.Text>
-    <div className="card-bottom"><span><small>From</small><strong>${Number(destination.price).toLocaleString('en-US')}</strong></span><span className="rating">★ {Number(destination.rating).toFixed(1)} / 5</span></div></Card.Body>
+    <div className="card-bottom"><span><small>From</small><strong>${Number(destination.price).toLocaleString('en-US')}</strong></span><RatingStars rating={destination.rating}/></div></Card.Body>
   </Card></Col>
 }
 
