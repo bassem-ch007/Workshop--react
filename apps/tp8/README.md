@@ -1,38 +1,39 @@
-# TP8 — Développement Backend avec Express.js
+# TP8 — Express et EJS
 
-Conforme aux exercices du TP8 : serveur Express (port 5000), routes organisées dans `routes/user.js`, méthodes GET et POST, lecture de `req.body`, tests Postman, et affichage conditionnel de deux vues EJS.
+Mini-projet pédagogique : Express (port 5000), `express.Router()`, GET/POST, `req.body` et rendu EJS selon l'heure.
 
-## Exécution
+Pour rendre les tests GET et POST visibles dans un navigateur, nous avons ajouté **une liste d'utilisateurs en mémoire**. Ce stockage est une extension de démonstration : **les données sont perdues au redémarrage du serveur** et aucun SGBD n'est nécessaire.
 
-Depuis la racine du monorepo :
+## Démarrage
+
+Depuis la racine du dépôt :
 
 ```bash
 npm install
 npm run dev -w @workshop/tp8
 ```
 
-- `http://localhost:5000/` : confirmation du démarrage du serveur
-- `http://localhost:5000/api/users` : GET, affiche « Liste des utilisateurs »
-- `http://localhost:5000/shop` : affiche `open.ejs` si l'heure est strictement supérieure à 8 et inférieure à 18, sinon `close.ejs`
+## Routes
 
-## Postman — Exercice 3
+- `http://localhost:5000/` : page HTML d'accueil avec liens
+- `GET http://localhost:5000/api/users` : renvoie les utilisateurs au format JSON (au départ `[]`)
+- `POST http://localhost:5000/api/users` : ajoute un utilisateur à la liste en mémoire (HTTP 201)
+- `http://localhost:5000/shop` : affiche `open.ejs` si `8 < hour < 18`, sinon `close.ejs`
 
-GET `http://localhost:5000/api/users`.
+## Tester avec curl
 
-POST `http://localhost:5000/api/users` avec Body → raw → JSON :
+Dans un autre terminal :
 
-```json
-{
-  "name": "Ahmed",
-  "email": "ahmed@gmail.com",
-  "age": 22
-}
+```bash
+curl -i -X POST http://localhost:5000/api/users \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Ahmed","email":"ahmed@gmail.com","age":22}'
+
+curl http://localhost:5000/api/users
 ```
 
-Le serveur retourne les informations envoyées au format JSON.
+Ouvrir ensuite `http://localhost:5000/api/users` dans le navigateur et rafraîchir après chaque POST. Le navigateur affiche le JSON reçu ; il ne s'agit pas d'une page HTML supplémentaire.
 
 ## EJS
 
-`app.set('view engine', 'ejs')` active le moteur de templates. `res.render('open')` transforme le fichier `views/open.ejs` en HTML, et `res.render('close')` fait de même avec `views/close.ejs`. Le choix de la vue dépend de `new Date().getHours()` dans `server.js`.
-
-Les fichiers `.ejs` contiennent ici du HTML simple, conformément au sujet ; aucun composant React ni partial EJS n'est nécessaire.
+`app.set('view engine', 'ejs')` configure Express pour transformer `views/open.ejs` ou `views/close.ejs` en HTML via `res.render(...)`. Les deux vues et la page d'accueil partagent uniquement `public/styles.css` ; aucun composant React, partial EJS ou bibliothèque CSS n'est nécessaire.
