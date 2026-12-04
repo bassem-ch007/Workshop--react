@@ -14,6 +14,8 @@ before(async () => {
   const address = server.address()
   base = `http://127.0.0.1:${address.port}/api/mern`
   await mongoose.connection.db.dropDatabase()
+  // Recreate unique indexes after resetting the disposable database.
+  await require('../models/User').syncIndexes()
 })
 
 after(async () => {
