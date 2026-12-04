@@ -14,8 +14,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A classic of central and southern Tunisia. Its small fruit is chiefly pressed for olive oil, and the trees are associated with dry Mediterranean landscapes.",
     "careTips": "Keep the canopy airy, protect healthy fruiting branches and adapt watering to local rainfall.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Koroneiki%20olive%20tree%20in%20Tunisia.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Koroneiki%20olive%20tree%20in%20Tunisia.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20branch.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olives%20branch.jpg"
   },
   {
     "name": "Chetoui",
@@ -74,8 +74,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A well-known Andalusian olive grown for both oil and table olives. Its name refers to the pale appearance of its leaves.",
     "careTips": "Watch fruit development and avoid over-pruning mature branches.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20grove.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20grove.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oliva%20hojiblanca.JPG?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Oliva%20hojiblanca.JPG"
   },
   {
     "name": "Frantoio",
@@ -94,8 +94,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A well-known Italian oil variety cultivated in Tuscany and other olive-growing areas. It is valued as one of the familiar names in Italian groves.",
     "careTips": "Encourage a healthy canopy and avoid unnecessary heavy cuts.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20grove.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20grove.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Leccino%2024J%2003.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Leccino%2024J%2003.jpg"
   },
   {
     "name": "Kalamata (Kalamon)",
@@ -114,8 +114,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A round, fleshy Spanish table olive whose name means little apple. It is widely known as a green olive for curing and serving.",
     "careTips": "Monitor fruit quality closely and keep branches accessible for careful harvest.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Picholine%20olives.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Picholine%20olives.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manzanilla%20olives.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Manzanilla%20olives.jpg"
   },
   {
     "name": "Picholine",
@@ -134,8 +134,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A traditional southern Italian cultivar associated with pronounced, often peppery olive oils.",
     "careTips": "Use moderate pruning to balance vegetative growth and fruiting wood.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olivo%20tipo%20frantoio%20carico%20di%20olive.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olivo%20tipo%20frantoio%20carico%20di%20olive.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Albero%20di%20Coratina%20a%20di%20Canosa%20di%20Puglia%2C%20Italia.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Albero%20di%20Coratina%20a%20di%20Canosa%20di%20Puglia%2C%20Italia.jpg"
   },
   {
     "name": "Nocellara del Belice",
