@@ -38,7 +38,7 @@ export default function StudentSpace({ decomposed }) {
       {decomposed ? (
         <>
           <Header />
-          <main id="student-main" className="student-main"><StudentInfo /></main>
+          <main id="student-main" className="student-main"><h2 className="student-space-title">My Student Space</h2><StudentInfo /></main>
           <Footer />
         </>
       ) : (
