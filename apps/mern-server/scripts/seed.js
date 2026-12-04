@@ -168,8 +168,8 @@ const methods = [
     "tools": "Sharp hand pruners, loppers, protective gloves",
     "benefits": "Lets sunlight and air reach more of the canopy.",
     "steps": "Imagine the olive tree as a little courtyard that needs daylight.\\nWalk around the crown and spot crowded or crossing branches.\\nRemove dead and damaged wood first.\\nSelectively thin a few inward-growing shoots to let light enter.\\nKeep healthy fruiting wood and check that the tree remains balanced on all sides.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potatura%20olivi%20con%20forbici.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Potatura%20olivi%20con%20forbici.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trimming%20an%20olive%20tree%20(15298784372).jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Trimming%20an%20olive%20tree%20(15298784372).jpg"
   },
   {
     "title": "Maintenance pruning",
@@ -179,8 +179,8 @@ const methods = [
     "tools": "Clean pruning shears and a small pruning saw",
     "benefits": "Keeps the tree manageable without drastic changes.",
     "steps": "The orchard keeper visits an established tree at the end of a growing cycle.\\nLook for broken, diseased or rubbing branches.\\nClean and disinfect tools between diseased trees.\\nRemove small unwanted shoots and a limited amount of crowded growth.\\nStep back to check light, shape and fruiting branches before finishing.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potatura%20olivi%20con%20forbici.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Potatura%20olivi%20con%20forbici.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potatura.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Potatura.jpg"
   },
   {
     "title": "Renewal pruning",
@@ -190,8 +190,8 @@ const methods = [
     "tools": "Pruning saw, disinfected tools, protective equipment",
     "benefits": "Can gradually rebuild an old or neglected tree.",
     "steps": "An old olive tree has grown dense and difficult to harvest.\\nInspect its health and identify the strongest framework branches.\\nPlan renewal over several seasons instead of removing everything at once.\\nReduce selected old wood, protecting healthy growth that can replace it.\\nMonitor new shoots and reshape the crown gradually. Seek local expert help for major cuts.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potatura%20olivi%20con%20forbici.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Potatura%20olivi%20con%20forbici.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Apres%20la%20taille%20des%20oliviers.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Apres%20la%20taille%20des%20oliviers.jpg"
   },
   {
     "title": "Cleft grafting",
@@ -223,8 +223,8 @@ const methods = [
     "tools": "Grafting knife, small saw, grafting tape and sealant",
     "benefits": "Can help change the variety of a mature compatible tree.",
     "steps": "The grower wants to change a branch to a new olive variety.\\nPlan a safe cut on suitable healthy stock.\\nPrepare scion wood with a clean sloping cut.\\nEase the loosened bark back and place the scion against the cambium layer.\\nBind and seal every exposed surface, then protect and monitor the new shoots.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grafting%20process.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Grafting%20process.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grafting%20demo3.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Grafting%20demo3.jpg"
   }
 ]
 
