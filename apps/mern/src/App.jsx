@@ -16,9 +16,10 @@ const guides = {
       ['harvestSeason', 'Harvest season'],
       ['description', 'About this tree', 'textarea'],
       ['careTips', 'Care tips', 'textarea'],
-      ['image', 'Image URL (optional)']
+      ['image', 'Image URL (optional)'],
+      ['imageSource', 'Photo credit/source URL (optional)']
     ],
-    initial: { name: '', origin: '', use: 'Olive oil', harvestSeason: '', description: '', careTips: '', image: '' }
+    initial: { name: '', origin: '', use: 'Olive oil', harvestSeason: '', description: '', careTips: '', image: '', imageSource: '' }
   },
   techniques: {
     title: 'The gardener’s notebook',
@@ -60,7 +61,7 @@ function FormField({ field, value, onChange }) {
       </select>
       : type === 'textarea'
         ? <textarea rows="3" value={value ?? ''} onChange={event => onChange(name, event.target.value)} required />
-        : <input value={value ?? ''} onChange={event => onChange(name, event.target.value)} type={name === 'image' ? 'url' : 'text'} required={name !== 'image'} />}
+        : <input value={value ?? ''} onChange={event => onChange(name, event.target.value)} type={['image', 'imageSource'].includes(name) ? 'url' : 'text'} required={!['image', 'imageSource'].includes(name)} />}
   </label>
 }
 
