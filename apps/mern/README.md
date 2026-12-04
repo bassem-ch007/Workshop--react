@@ -105,7 +105,7 @@ The factual summaries are introductory, not region-specific growing advice. Cons
 Agricultural reading:
 - [UC Agriculture and Natural Resources — olive cultivars](https://ucanr.edu/sites/SoCo/files/27184.pdf)
 - [RHS — grow olives](https://www.rhs.org.uk/plants/olives/how-to-grow-olives)
-- [Texas A&M AgriLife — olive pruning](https://mytexas.tamu.edu/publications/olives-texas-fruit-and-nut-production/)
+- [Texas A&M AgriLife — olive pruning](https://mytexasag.tamu.edu/publications/olives-texas-fruit-and-nut-production/)
 - [Mississippi State University Extension — grafting techniques](https://extension.msstate.edu/publications/basic-grafting-techniques)
 
 Photographs: each seeded record contains `imageSource` pointing to a Wikimedia Commons file page with its attribution and license. The photo URLs are public external resources; no binary photos are committed to the repository.
