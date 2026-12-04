@@ -34,7 +34,8 @@ async function check(name, fn) {
 try {
   await check('Portal: entrypoint and links', async page => {
     await page.goto(base + '/', {waitUntil:'domcontentloaded'})
-    await assert.doesNotReject(async () => page.locator('a[href="/tp1/"]').first().waitFor())
+    await page.getByRole('heading', {name:'React Workshop'}).waitFor()
+    assert.equal(await page.locator('main a').count(), 0)
   })
 
   await check('TP1: exercises and mini-store', async page => {
@@ -85,7 +86,7 @@ try {
     await page.getByRole('button', {name:'Return Home'}).click()
     assert.match(page.url(), /\/tp5\/?$/)
     await page.getByRole('link', {name:'Contact'}).click()
-    await page.getByRole('link', {name:/Developer GitHub profile/}).waitFor()
+    await page.getByRole('heading', {name:/Let’s plan something wonderful/}).waitFor()
   })
 
   await check('TP6: Redux CRUD form opens', async page => {
@@ -113,8 +114,8 @@ try {
 
   await check('Portfolio: links to mini-projects', async page => {
     await page.goto(base + '/portfolio/', {waitUntil:'domcontentloaded'})
-    await page.locator('a[href*="/tree/main/apps/tp8"]').waitFor()
-    await page.locator('a[href*="/tree/main/apps/mern"]').waitFor()
+    await page.getByText('GameVault').waitFor()
+    assert.equal(await page.locator('a[href*="github.com"]').count(), 0)
   })
 
   await check('Reels: app renders', async page => {
