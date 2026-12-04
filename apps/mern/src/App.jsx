@@ -254,6 +254,13 @@ function About() {
 export default function App() {
   const [demo, setDemo] = useState(!import.meta.env.VITE_API_URL)
   const [demoData, setDemoData] = useState(sample)
+  const dispatch = useDispatch()
+  useEffect(() => {
+    if (!demo) {
+      dispatch(trees.load())
+      dispatch(techniques.load())
+    }
+  }, [demo, dispatch])
   const counts = useSelector(state => ({
     trees: state.trees.items.length,
     techniques: state.techniques.items.length
