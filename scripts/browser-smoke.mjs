@@ -16,12 +16,16 @@ let failures = 0
 
 async function check(name, fn) {
   const page = await browser.newPage()
+  const pageErrors = []
+  page.on('pageerror', error => pageErrors.push(error.message))
+  page.setDefaultTimeout(8000)
   try {
     await fn(page)
     console.log('PASS', name)
   } catch (error) {
     failures += 1
     console.error('FAIL', name, error.message)
+    console.error('DIAGNOSTIC', {url:page.url(), pageErrors, body:(await page.locator('body').innerText().catch(()=>'')).slice(0,700)})
   } finally {
     await page.close()
   }
@@ -113,7 +117,7 @@ try {
   await check('MERN: explicit demo mode and navigation', async page => {
     await page.goto(base + '/mern/', {waitUntil:'domcontentloaded'})
     await page.getByText('Demo mode').first().waitFor()
-    await page.getByRole('link', {name:'People'}).click()
+    await page.getByRole('link', {name:'People',exact:true}).click()
     await page.getByText('Sarah Connor').waitFor()
   })
 
