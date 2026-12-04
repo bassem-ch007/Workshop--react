@@ -1,16 +1,15 @@
-# MERN API server
+# The Little Olive Book — Express/Mongoose API
 
-Express + Mongoose CRUD API under `/api/mern/users` and `/api/mern/products`, plus `/api/mern/health`.
+Two CRUD endpoints (the generic router is shared):
 
-## WSL configuration
+| Endpoint | Model | MongoDB collection |
+| --- | --- | --- |
+| `/api/mern/trees` | `OliveTree` | `olivetrees` |
+| `/api/mern/techniques` | `Technique` | `techniques` |
 
-Keep settings in `apps/mern-server/.env` (not in terminal environment-variable overrides).
+Each endpoint supports `GET /`, `GET /:id`, `POST /`, `PUT /:id`, and `DELETE /:id`. Health check: `GET /api/mern/health`.
 
-```bash
-cp -n apps/mern-server/.env.example apps/mern-server/.env
-```
-
-The `.env.example` file includes a one-line Docker command as a comment to create `workshop-mongo` with the persistent `workshop-mongo-data` volume. Run that command in WSL, **not** inside the `.env` file.
+Copy `apps/mern-server/.env.example` to `.env`. The example contains the Docker MongoDB command as a comment, plus:
 
 ```ini
 PORT=5001
@@ -18,9 +17,13 @@ MONGODB_URI=mongodb://127.0.0.1:27017/workshop
 CORS_ORIGIN=http://localhost:5173
 ```
 
+Run from the repository root:
+
 ```bash
+docker start workshop-mongo
 npm run dev -w @workshop/mern-server
-curl http://localhost:5001/api/mern/health
 ```
 
-This is a classroom CRUD demonstration without authentication. Do not expose its write endpoints publicly.
+Check using `curl http://localhost:5001/api/mern/health`.
+
+The previous users/products MongoDB records remain untouched. The application does not need them and does not serve the old endpoints. No authentication is included; keep the API local.
