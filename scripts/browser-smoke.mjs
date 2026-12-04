@@ -39,8 +39,10 @@ try {
 
   await check('TP1: exercises and mini-store', async page => {
     await page.goto(base + '/tp1/', {waitUntil:'domcontentloaded'})
-    await assert.doesNotReject(async () => page.getByText('My Student Space').first().waitFor())
-    await assert.doesNotReject(async () => page.getByText('Mini Store').first().waitFor())
+    await page.getByRole('button', {name:/Student profile/}).click()
+    await page.getByText('My Student Space').first().waitFor()
+    await page.getByRole('button', {name:/Mini Store/}).click()
+    await page.getByText('Featured products').first().waitFor()
   })
 
   await check('TP2: FIFA players and matches', async page => {
@@ -77,8 +79,8 @@ try {
 
   await check('TP5: routing, details, price and contact', async page => {
     await page.goto(base + '/tp5/', {waitUntil:'domcontentloaded'})
-    await page.getByRole('link', {name:/Explore destinations/}).first().click()
-    await page.getByRole('link', {name:/View details/}).first().click()
+    await page.getByRole('button', {name:/Explore destinations/}).first().click()
+    await page.getByRole('button', {name:/View details/}).first().click()
     assert.match(page.url(), /\/tp5\/destinations\/\d/)
     await page.getByRole('button', {name:'Return Home'}).click()
     assert.match(page.url(), /\/tp5\/?$/)
