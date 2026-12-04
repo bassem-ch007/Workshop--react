@@ -10,7 +10,7 @@ const projects = [
   {id:'07', tag:'TP07', name:'ContactBook', stack:'Axios · API', tone:'teal', glyph:'♧'},
   {id:'08', tag:'TP08', name:'Express Lab', stack:'Node.js · EJS', tone:'navy', glyph:'⌘'},
   {id:'09', tag:'MERN', name:'Northstar Dashboard', stack:'MongoDB · Express · React', tone:'steel', glyph:'✦'},
-  {id:'10', tag:'EXTRA', name:'Reels', stack:'React · Video', tone:'pink', glyph:'▣'}
+  {id:'10', tag:'EXTRA', name:'Instagram Reels', stack:'React · Video', tone:'pink', glyph:'▣', link:'/social/'}
 ]
 export default function App() {
   const [filter,setFilter]=useState('All')
@@ -25,7 +25,7 @@ export default function App() {
           <div className="filters" aria-label="Filter projects">{choices.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={f===filter} className={f===filter?'selected':''}>{f}</button>)}</div>
           <div className="project-grid">{shown.map(project=><article key={project.id} className="project-card">
             <div className={'project-visual '+project.tone}><span className="visual-glyph" aria-hidden="true">{project.glyph}</span><span className="visual-label">{project.tag}</span></div>
-            <div className="project-content"><div className="project-top"><span>{project.tag}</span></div><h3>{project.name}</h3><div className="stack"><span>{project.stack}</span></div></div>
+            <div className="project-content"><div className="project-top"><span>{project.tag}</span></div><h3>{project.name}</h3><div className="stack"><span>{project.stack}</span></div>{project.link && <a className="project-link" href={project.link}>Open Instagram Reels <span aria-hidden="true">↗</span></a>}</div>
           </article>)}</div>
         </div>
       </section>
