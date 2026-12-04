@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 const projects = [
-  {id:'01', tag:'TP01', name:'Tasty Moments + Mini Store', stack:'React · Bootstrap', tone:'warm', glyph:'✳'},
+  {id:'01', tag:'TP01', name:'TP1 — Three Applications', stack:'React · Components · Bootstrap', tone:'warm', glyph:'✳'},
   {id:'02', tag:'TP02', name:'FIFA Matchday', stack:'React · Props', tone:'green', glyph:'◉'},
   {id:'03', tag:'TP03', name:'Food App', stack:'React · State', tone:'orange', glyph:'♨'},
   {id:'04', tag:'TP04', name:'Wanderly Destinations', stack:'React · Hooks', tone:'aqua', glyph:'✧'},
