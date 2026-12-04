@@ -6,10 +6,11 @@
     "apps/*"
   ],
   "scripts": {
-    "dev:travel": "npm run dev -w @workshop/travel",
     "build": "node scripts/build.mjs",
-    "build:travel": "npm run build -w @workshop/travel",
-    "lint:travel": "npm run lint -w @workshop/travel"
+    "dev:tp4": "npm run dev -w @workshop/tp4",
+    "dev:tp5": "npm run dev -w @workshop/tp5",
+    "test:tp8": "npm run test -w @workshop/tp8",
+    "test:mern": "npm run test -w @workshop/mern-server"
   },
   "engines": {
     "node": ">=22.12.0"
