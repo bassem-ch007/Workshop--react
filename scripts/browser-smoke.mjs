@@ -111,22 +111,10 @@ try {
     assert.equal(await page.getByText('Alice Example').count(), 0)
   })
 
-  await check('TP8: static entrypoint is clearly not an API', async page => {
-    await page.goto(base + '/tp8/', {waitUntil:'domcontentloaded'})
-    assert.match((await page.locator('body').innerText()).toLowerCase(), /express/)
-  })
-
-  await check('MERN: explicit demo mode and navigation', async page => {
-    await page.goto(base + '/mern/', {waitUntil:'domcontentloaded'})
-    await page.getByText('Demo mode').first().waitFor()
-    await page.getByRole('link', {name:'People',exact:true}).click()
-    await page.getByText('Sarah Connor').waitFor()
-  })
-
   await check('Portfolio: links to mini-projects', async page => {
     await page.goto(base + '/portfolio/', {waitUntil:'domcontentloaded'})
-    await page.locator('a[href="/tp8/"]').waitFor()
-    await page.locator('a[href="/mern/"]').waitFor()
+    await page.locator('a[href*="/tree/main/apps/tp8"]').waitFor()
+    await page.locator('a[href*="/tree/main/apps/mern"]').waitFor()
   })
 
   await check('Reels: app renders', async page => {
