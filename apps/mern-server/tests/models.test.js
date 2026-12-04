@@ -1,18 +1,37 @@
-const {test}=require('node:test')
-const assert=require('node:assert/strict')
-const User=require('../models/User')
-const Product=require('../models/Product')
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const OliveTree = require('../models/OliveTree')
+const Technique = require('../models/Technique')
 
-test('user model accepts the professor fields',async()=>{
- const user=new User({name:'Ahmed',email:'ahmed@example.com',age:22,isAdmin:false,img:''})
- await user.validate()
- assert.equal(user.name,'Ahmed')
+test('olive variety requires its story and care details', async () => {
+  const tree = new OliveTree({
+    name: 'Chemlali',
+    origin: 'Tunisia',
+    use: 'Olive oil',
+    harvestSeason: 'Autumn',
+    description: 'A Tunisian variety.',
+    careTips: 'Keep the canopy healthy.'
+  })
+  await tree.validate()
+  assert.equal(tree.name, 'Chemlali')
+  await assert.rejects(new OliveTree({ name: 'Unknown' }).validate(), /required/)
 })
-test('user validation rejects missing email',async()=>{
- const user=new User({name:'Ahmed',age:22})
- await assert.rejects(user.validate(),/email/)
+
+test('olive use must match one of the supported choices', async () => {
+  const tree = new OliveTree({
+    name: 'Sample', origin: 'Tunisia', use: 'Invalid',
+    harvestSeason: 'Autumn', description: 'Sample', careTips: 'Sample'
+  })
+  await assert.rejects(tree.validate(), /use/)
 })
-test('product model validates price',async()=>{
- await new Product({nameproduct:'Laptop',price:90}).validate()
- await assert.rejects(new Product({nameproduct:'Laptop',price:-1}).validate(),/price/)
+
+test('technique validates type and difficulty', async () => {
+  const sample = {
+    title: 'Formative pruning', type: 'Pruning',
+    bestSeason: 'Dormant period', difficulty: 'Beginner',
+    tools: 'Pruning shears', steps: 'Select branches', benefits: 'Shape'
+  }
+  await new Technique(sample).validate()
+  await assert.rejects(new Technique({ ...sample, type: 'Other' }).validate(), /type/)
+  await assert.rejects(new Technique({ ...sample, difficulty: 'Impossible' }).validate(), /difficulty/)
 })
