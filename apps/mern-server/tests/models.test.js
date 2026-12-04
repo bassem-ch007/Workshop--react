@@ -56,3 +56,16 @@ test('seeded technique stories contain real line breaks', () => {
     assert.ok(!item.steps.includes('\\n'), item.title + ' should not contain visible \\n')
   }
 })
+
+test('starter photos are unique across varieties and techniques', () => {
+  const { varieties, methods } = require('../scripts/seed')
+  const allPhotos = [
+    ...varieties.flatMap(variety => [variety.image, variety.fruitImage]),
+    ...methods.map(technique => technique.image)
+  ]
+  assert.equal(allPhotos.length, 35)
+  assert.equal(new Set(allPhotos).size, allPhotos.length)
+  for (const variety of varieties) {
+    assert.ok(variety.imageSource && variety.fruitImageSource)
+  }
+})
