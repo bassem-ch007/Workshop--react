@@ -1,39 +1,39 @@
-# The Little Olive Book — MERN workshop
+# The Little Olive Book
 
-A small, illustrated, storybook-style CRUD app about **olive varieties, pruning and grafting**.
+A nature-inspired olive guide with full CRUD editing, illustrated layouts and photographs. The application runs on React, Redux Toolkit, Axios, Express, Mongoose and MongoDB. It has one data source: MongoDB.
 
-The Northstar app was migrated in place. There is now **one version only**: React connects to Express and MongoDB. No demo-mode selector, fake frontend state or authentication.
+## Navigation
 
-## Four React routes
+The four top-level pages are:
 
-| Route | Purpose |
+| Path | Page |
 | --- | --- |
-| `/` | Illustrated welcome page |
-| `/trees` | Photo cards and CRUD for olive varieties |
-| `/techniques` | Pruning and grafting stories with steps and one photograph per technique |
-| `/about` | Short explanation and learning notes |
+| `/` | Home |
+| `/trees` | Olive varieties |
+| `/pruning` | Pruning guides |
+| `/grafting` | Grafting guides |
 
-The CRUD pages use **one shared collection component**, small add/edit modal forms, and expandable field notes; the global server data is managed by **Redux Toolkit + Axios**.
+Every olive variety has a detail page at `/trees/:id`, showing a **tree photograph and an olive fruit photograph**, plus cultivation notes. Every technique has a detail page at `/techniques/:id`, showing **one photograph** and the full numbered story. Details no longer expand inside collection cards.
 
-## MongoDB collections
+Both varieties and techniques support create/edit/delete operations. Editing uses a modal, and data is stored in MongoDB.
 
-- `olivetrees` — name, origin, use, harvestSeason, description, careTips, image, imageSource
-- `techniques` — title, type (Pruning/Grafting), bestSeason, difficulty, tools, steps, benefits, image, imageSource
+## Database
 
-Existing `users` and `products` records from Northstar are not removed or changed.
+- `olivetrees`: name, origin, use, harvestSeason, description, careTips, image, fruitImage, imageSource, fruitImageSource
+- `techniques`: title, type (Pruning or Grafting), bestSeason, difficulty, tools, steps, benefits, image, imageSource
 
-## Start locally with WSL
+Records from the previous Northstar user/product collections have not been removed.
+
+## Run in WSL
 
 ```bash
 cd ~/projects/Workshop--react
 git pull origin main
 npm install
-cp -n apps/mern-server/.env.example apps/mern-server/.env
-cp -n apps/mern/.env.example apps/mern/.env
 docker start workshop-mongo
 ```
 
-The existing environment files stay as before:
+Keep these settings in the local environment files; no inline overrides are needed.
 
 `apps/mern-server/.env`:
 
@@ -49,37 +49,48 @@ CORS_ORIGIN=http://localhost:5173
 VITE_API_URL=http://localhost:5001/api/mern
 ```
 
-Do not pass extra inline environment variables. The MongoDB creation command is in `apps/mern-server/.env.example` as a comment if you ever need to recreate the container.
+If these files do not exist, create them from the templates:
 
-### Add the initial book content once
+```bash
+cp -n apps/mern-server/.env.example apps/mern-server/.env
+cp -n apps/mern/.env.example apps/mern/.env
+```
+
+### Seed and upgrade existing content
+
+If the collections are empty, insert the original 14 olive varieties and 7 technique guides:
 
 ```bash
 npm run seed -w @workshop/mern-server
 ```
 
-This seeds **14 olive varieties** (including Chemlali, Chetoui, Oueslati, Koroneiki, Arbequina, Picual, Hojiblanca, Frantoio, Leccino, Kalamata, Manzanilla, Picholine, Coratina and Nocellara del Belice) and **7 technique stories** (four pruning, three grafting).
+If you **already seeded MongoDB in the previous version**, run this command **once** to update known records' photos and fix technique line breaks:
 
-The command **only seeds an empty collection** and does not overwrite edited records or reinsert deleted records when the server restarts. Run the seed explicitly; Express does not reseed on startup.
+```bash
+npm run refresh-content -w @workshop/mern-server
+```
 
-The images are linked from Wikimedia Commons, so the browser needs internet access to load them. Individual cards link to the original file page for photo details, creator and license. Not every photo is a unique cultivar-specific photograph; some are general olive-grove illustrations.
+The refresh command targets existing entries with the starter varieties' names and techniques' titles. It updates their image/credit URLs and converts literal `\\n` to actual newlines, but does not delete records or replace edited descriptions. For matched starter entries, any manually customized image URLs will be replaced, so skip the command if you want to keep your own photos.
 
-### Start server and frontend
+The images are external Wikimedia Commons photographs. Click the credit link on a detail page to see the file’s creator and license; some photos are **illustrative olive trees or fruits**, not photos of the exact cultivar.
 
-Backend terminal:
+### Start the application
+
+In one terminal:
 
 ```bash
 npm run dev -w @workshop/mern-server
 ```
 
-Frontend terminal:
+In a second terminal:
 
 ```bash
 npm run dev -w @workshop/mern
 ```
 
-Open **http://localhost:5173/**.
+Visit http://localhost:5173.
 
-### Check CRUD
+Check data:
 
 ```bash
 curl http://localhost:5001/api/mern/health
@@ -87,27 +98,13 @@ curl http://localhost:5001/api/mern/trees
 curl http://localhost:5001/api/mern/techniques
 ```
 
-Try editing a Koroneiki card, refresh the page and inspect MongoDB using `docker exec workshop-mongo mongosh workshop`. Changes persist in MongoDB.
-
-### Tests
+### Test and build
 
 ```bash
 npm run test -w @workshop/mern-server
 npm run build -w @workshop/mern
 ```
 
-CI also runs MongoDB integration tests against **workshop_integration_test** only. Do not run test scripts against your real `workshop` database.
+The CI integration test uses a disposable `workshop_integration_test` database. It should never be run against the real `workshop` database.
 
-### Sources and scope
-
-The factual summaries are introductory, not region-specific growing advice. Consult the local agronomic calendar and experienced growers before pruning or grafting live trees.
-
-Agricultural reading:
-- [UC Agriculture and Natural Resources — olive cultivars](https://ucanr.edu/sites/SoCo/files/27184.pdf)
-- [RHS — grow olives](https://www.rhs.org.uk/plants/olives/how-to-grow-olives)
-- [Texas A&M AgriLife — olive pruning](https://mytexasag.tamu.edu/publications/olives-texas-fruit-and-nut-production/)
-- [Mississippi State University Extension — grafting techniques](https://extension.msstate.edu/publications/basic-grafting-techniques)
-
-Photographs: each seeded record contains `imageSource` pointing to a Wikimedia Commons file page with its attribution and license. The photo URLs are public external resources; no binary photos are committed to the repository.
-
-Do not expose the classroom CRUD API publicly without authentication and authorization.
+This local classroom API has no authentication, so don't expose its write endpoints to the public Internet without appropriate access controls.
