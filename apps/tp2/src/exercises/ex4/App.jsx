@@ -73,7 +73,7 @@ export default function App() {
   return (
     <main className="page-container">
       <header className="football-navbar">
-        <a href="?ex=4" className="football-brand">MATCH<span>DAY.</span></a>
+        <span className="football-brand">MATCH<span>DAY.</span></span>
         <nav aria-label="Football sections">
           <a href="#players">Players</a>
           <a href="#matches">Matches</a>
@@ -101,7 +101,7 @@ export default function App() {
       </section>
 
       <footer className="football-footer">
-        <p>MATCHDAY · React TP2 — Components, Props & map()</p>
+        <p>MATCHDAY</p>
         <p>Fictional profiles and fixtures. Photos are illustrative.</p>
       </footer>
     </main>
