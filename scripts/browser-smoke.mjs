@@ -40,6 +40,7 @@ try {
 
   await check('TP1: exercises and mini-store', async page => {
     await page.goto(base + '/tp1/', {waitUntil:'domcontentloaded'})
+    await page.getByRole('heading', {name:'My Student Space'}).waitFor()
     await page.getByText('Bassem Charfi').first().waitFor()
     await page.getByText('Popular Recipes').first().waitFor()
     await page.getByText('Featured products').first().waitFor()
