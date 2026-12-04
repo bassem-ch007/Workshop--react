@@ -23,3 +23,61 @@
 .contact-email:hover{color:#fff}
 @media(max-width:950px){.hero-grid{grid-template-columns:1fr}.portrait-wrapper{min-height:350px;padding:12px 0 55px}.portrait-frame{width:min(70%,300px)}}
 @media(max-width:690px){.nav .container{gap:12px}.nav .container nav{order:3;width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap}.portrait-caption span:last-child{display:block;margin-top:5px}.hero-copy{padding:65px 0 15px}}
+
+/* Dark portfolio palette, developer code panel, and accessible clickable project cards */
+:root{color-scheme:dark;background:#0a101d;color:#edf4fa}
+.portfolio{background:#0a101d;color:#edf4fa;min-height:100vh}
+.portfolio .nav{background:#0f192aee;border-bottom:1px solid #27364a}
+.portfolio .nav .mark,.portfolio .nav nav a{color:#e4eef7}
+.portfolio .nav nav a:hover{color:#58d8bf}
+.portfolio .nav-cta{background:#1c3547;color:#bdfae7;border:1px solid #355369}
+.portfolio .hero{background:radial-gradient(ellipse at 83% 14%,#173849 0%,#0b1829 48%,#0a1120 100%)}
+.portfolio .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:56px;align-items:center}
+.portfolio .hero-copy h1,.portfolio h2{color:#f3f8ff}
+.portfolio .hero-aside{display:flex;flex-direction:column;gap:8px;align-items:center;padding:30px 0}
+.portfolio .portrait-wrapper{min-height:unset;padding:10px 0 5px;width:100%}
+.portfolio .portrait-glow{width:260px}
+.portfolio .portrait-frame{width:min(48%,190px);border-radius:24px}
+.portfolio .portrait-caption{margin-top:15px;font-size:.79rem}
+.portfolio .portrait-caption span:last-child{color:#91a9bc}
+.portfolio .code-panel{width:min(100%,485px);border-radius:16px;background:#101c2e;border:1px solid #324359;box-shadow:0 22px 60px #0005;overflow:hidden;transform:rotate(-1deg)}
+.portfolio .code-panel-top{display:flex;gap:12px;align-items:center;border-bottom:1px solid #2b3b50;padding:14px 18px;color:#b1c4d7;font:600 .74rem ui-monospace,SFMono-Regular,Consolas,monospace;background:#19283d}
+.portfolio .code-panel-dots{display:flex;gap:6px}
+.portfolio .code-panel-dots i{display:block;width:8px;height:8px;border-radius:50%;background:#f16d72}
+.portfolio .code-panel-dots i:nth-child(2){background:#f4bd62}
+.portfolio .code-panel-dots i:nth-child(3){background:#4ccb94}
+.portfolio .code-panel-language{margin-left:auto;color:#7d9aaa}
+.portfolio .code-panel-body{padding:23px 22px 25px;font:500 clamp(.76rem,1vw,.88rem)/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cbd8ef;overflow-x:auto;white-space:nowrap}
+.portfolio .code-indent{padding-left:19px}
+.portfolio .code-keyword{color:#c5a4ff}
+.portfolio .code-value{color:#77e4ad}
+.portfolio .code-number{color:#f2b46f}
+.portfolio .code-comment{margin-top:11px;color:#7790a7}
+.portfolio .about-section,.portfolio .skills-section{background:#101b2c}
+.portfolio .projects-section{background:#0b1423}
+.portfolio .projects-header p,.portfolio .about-grid p,.portfolio .skills-section p{color:#9db2c5}
+.portfolio .count,.portfolio .skills-list span{color:#94adbf}
+.portfolio .filters button{background:#142237;color:#bfd1e0;border:1px solid #31445b}
+.portfolio .filters button.selected{background:#19685f;border-color:#39aa92;color:#f1fffc}
+.portfolio .project-card{background:#142134;border:1px solid #2a3e54;color:#edf4fa;box-shadow:0 6px 20px #0003;text-decoration:none;text-align:left}
+.portfolio .project-card-clickable{width:100%;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.portfolio .project-card-clickable:hover,.portfolio .project-card-clickable:focus-visible{transform:translateY(-6px);border-color:#4ccdb6;box-shadow:0 20px 36px #0007;outline:none;color:#fff}
+.portfolio .project-card-button{padding:0;font:inherit}
+.portfolio .project-card h3{color:#f3f8ff}
+.portfolio .project-content>p{color:#a3b8c9}
+.portfolio .project-top{color:#61dbc3}
+.portfolio .project-top span:last-child{color:#88a3b6}
+.portfolio .stack span{background:#22364b;color:#b8ccdd}
+.portfolio .project-card-action{display:flex;justify-content:space-between;margin-top:auto;padding-top:17px;border-top:1px solid #344459;color:#79e7ce;font-size:.86rem;font-weight:800}
+.portfolio .skills-list>div{border-bottom-color:#2b4055}
+.portfolio .skills-list strong{color:#e9f1f9}
+.portfolio .contact-section{background:#10253a}
+.portfolio .portfolio-modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#040b15c9;padding:20px;backdrop-filter:blur(5px)}
+.portfolio .portfolio-modal{position:relative;width:min(100%,530px);padding:35px;background:#142237;border:1px solid #375066;border-radius:18px;box-shadow:0 35px 90px #000a;color:#dce7f0}
+.portfolio .portfolio-modal h2{font:800 clamp(1.6rem,4vw,2.3rem) Manrope,sans-serif;letter-spacing:-.04em;margin:15px 0}
+.portfolio .portfolio-modal p{color:#aec0cf;line-height:1.7}
+.portfolio .portfolio-modal-close{position:absolute;top:14px;right:16px;background:transparent;color:#d5e5f3;border:0;font-size:2rem;cursor:pointer}
+.portfolio .portfolio-modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.portfolio .portfolio-modal-actions button{font-weight:800}
+@media(max-width:980px){.portfolio .hero-grid{grid-template-columns:1fr;gap:0}.portfolio .hero-aside{max-width:570px;margin:0 auto 30px;padding:0 15px}.portfolio .code-panel{transform:none}.portfolio .portrait-frame{width:180px}}
+@media(max-width:690px){.portfolio .code-panel-body{font-size:.72rem;padding:17px 13px}.portfolio .portrait-caption span:last-child{display:inline}.portfolio .hero-aside{padding:0}.portfolio .portfolio-modal{padding:26px 20px}}
