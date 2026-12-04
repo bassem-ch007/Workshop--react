@@ -45,6 +45,8 @@ jobs:
         run: npm run test:integration -w @workshop/mern-server
       - name: Build all static frontends
         run: npm run build
+      - name: Build MERN frontend independently
+        run: npm run build -w @workshop/mern
       - name: Verify all outputs
         run: |
           test -f dist/index.html
