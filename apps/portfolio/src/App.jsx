@@ -1,34 +1,127 @@
-import { useState } from 'react'
+import {useState} from 'react'
 
-const projects = [
-  {id:'01', tag:'TP01', name:'TP1 — Three Applications', stack:'React · Components · Bootstrap', tone:'warm', glyph:'✳'},
-  {id:'02', tag:'TP02', name:'FIFA Matchday', stack:'React · Props', tone:'green', glyph:'◉'},
-  {id:'03', tag:'TP03', name:'Food App', stack:'React · State', tone:'orange', glyph:'♨'},
-  {id:'04', tag:'TP04', name:'Wanderly Destinations', stack:'React · Hooks', tone:'aqua', glyph:'✧'},
-  {id:'05', tag:'TP05', name:'Wanderly Explorer', stack:'React Router', tone:'blue', glyph:'✺'},
-  {id:'06', tag:'TP06', name:'GameVault', stack:'Redux Toolkit', tone:'violet', glyph:'◆'},
-  {id:'07', tag:'TP07', name:'ContactBook', stack:'Axios · API', tone:'teal', glyph:'♧'},
-  {id:'08', tag:'TP08', name:'Express Lab', stack:'Node.js · EJS', tone:'navy', glyph:'⌘'},
-  {id:'09', tag:'MERN', name:'Northstar Dashboard', stack:'MongoDB · Express · React', tone:'steel', glyph:'✦'},
-  {id:'10', tag:'EXTRA', name:'Instagram Reels', stack:'React · Video', tone:'pink', glyph:'▣', link:'/social/'}
+const linkedin='https://www.linkedin.com/in/bassem-charfi-61994933a/'
+const github='https://github.com/bassem-ch007'
+const email='bassem.charfi007@gmail.com'
+const projects=[
+  {id:'01',category:'React',name:'TP1 · Introduction to React',tag:'TP01',summary:'Three independent applications: Student Space, Tasty Moments, and myStore.',stack:['JSX','Components','React-Bootstrap'],tone:'warm',glyph:'✳',status:'Live'},
+  {id:'02',category:'React',name:'FIFA Matchday',tag:'TP02',summary:'Player profiles and football match cards composed using props and reusable components.',stack:['Props','Components','Lists'],tone:'green',glyph:'◉',status:'Live'},
+  {id:'03',category:'React',name:'Food App',tag:'TP03',summary:'An interactive food collection with category filtering, favorites, and theme switching.',stack:['useState','Filtering','UI'],tone:'orange',glyph:'♨',status:'Live'},
+  {id:'04',category:'React',name:'Wanderly Destinations',tag:'TP04',summary:'Discover destinations, filter by rating, and add new destinations using hooks and forms.',stack:['Hooks','Forms','React-Bootstrap'],tone:'aqua',glyph:'✧',status:'Live'},
+  {id:'05',category:'React',name:'Wanderly Explorer',tag:'TP05',summary:'A multi-page travel application with routes and destination details.',stack:['React Router','Navigation','useParams'],tone:'blue',glyph:'✺',status:'Live'},
+  {id:'06',category:'State',name:'GameVault',tag:'TP06',summary:'A personal game collection featuring create, edit, search, and delete workflows.',stack:['Redux Toolkit','CRUD','State'],tone:'violet',glyph:'◆',status:'Live'},
+  {id:'07',category:'API',name:'ContactBook',tag:'TP07',summary:'Searchable contact cards populated from a public demonstration API.',stack:['Axios','API','useEffect'],tone:'teal',glyph:'♧',status:'Live'},
+  {id:'08',category:'Backend',name:'Express Lab',tag:'TP08',summary:'Server-side routes and template rendering, designed to run locally.',stack:['Node.js','Express','EJS'],tone:'navy',glyph:'⌘',status:'Local'},
+  {id:'09',category:'Full Stack',name:'Northstar · MERN',tag:'MERN',summary:'A full-stack users and products dashboard with MongoDB persistence and a REST backend.',stack:['MongoDB','Express','React','Node.js'],tone:'steel',glyph:'✦',status:'Local'},
+  {id:'10',category:'React',name:'Instagram Reels',tag:'SOCIAL',summary:'A responsive, video-focused social interface.',stack:['React','Video','CSS'],tone:'pink',glyph:'▣',status:'Live',link:'/social/'}
 ]
+const filters=['All','React','State','API','Backend','Full Stack']
+
+function ProjectCard({project}) {
+  return <article className="project-card">
+    <div className={'project-visual '+project.tone}><span className="visual-glyph" aria-hidden="true">{project.glyph}</span><span className="visual-label">{project.tag} / WORKSHOP</span></div>
+    <div className="project-content">
+      <div className="project-top"><span>{project.category.toUpperCase()}</span><span>{project.status==='Local'?'LOCAL PROJECT':project.id+' / 10'}</span></div>
+      <h3>{project.name}</h3>
+      <p>{project.summary}</p>
+      <div className="stack">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
+      {project.link && <a href={project.link} className="project-link">Open Instagram Reels <span aria-hidden="true">↗</span></a>}
+      {project.status==='Local' && <span className="project-availability">Runs locally with Docker / Node.js</span>}
+    </div>
+  </article>
+}
+
+function ProfilePortrait() {
+  const [failed,setFailed]=useState(false)
+  return <div className="portrait-wrapper">
+    <div className="portrait-glow" aria-hidden="true"/>
+    <div className="portrait-frame">
+      {failed ? <div className="portrait-fallback" aria-label="Bassem Charfi">BC</div> :
+      <img src="https://github.com/bassem-ch007.png" alt="Bassem Charfi profile avatar" onError={()=>setFailed(true)}/>}
+    </div>
+    <div className="portrait-caption"><span className="caption-dot" aria-hidden="true"/> Bassem Charfi <span>· Software Engineering</span></div>
+  </div>
+}
+
 export default function App() {
   const [filter,setFilter]=useState('All')
-  const choices=['All','TP01','TP02','TP03','TP04','TP05','TP06','TP07','TP08','MERN','EXTRA']
-  const shown=filter==='All'?projects:projects.filter(p=>p.tag===filter)
+  const shown=filter==='All'?projects:projects.filter(p=>p.category===filter)
   return <div className="portfolio">
-    <header className="nav"><div className="container"><span className="mark">React<span>.</span></span><span>FIGL3</span></div></header>
+    <header className="nav">
+      <div className="container">
+        <a className="mark" href="#top" aria-label="Back to top">bassem<span>.</span></a>
+        <nav aria-label="Portfolio sections">
+          <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </nav>
+        <a className="nav-cta" href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </div>
+    </header>
     <main id="top">
-      <section className="projects-section">
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <div className="availability"><span className="pulse" aria-hidden="true"/> SOFTWARE ENGINEERING · FIGL3</div>
+            <h1>Hi, I'm Bassem.<br/>I build <em>practical software.</em></h1>
+            <p>Welcome to my portfolio. I'm a software engineering student interested in full-stack development, DevOps, and building reliable systems. Here's a selection of the applications I've built while learning and experimenting.</p>
+            <div className="hero-buttons">
+              <a className="primary" href="#projects">Explore projects ↘</a>
+              <a className="secondary" href={linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+            </div>
+            <div className="hero-socials" aria-label="Contact links">
+              <a href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href={'mailto:'+email}>Email ↗</a>
+            </div>
+          </div>
+          <ProfilePortrait/>
+        </div>
+      </section>
+      <section id="about" className="about-section">
+        <div className="container about-grid">
+          <div><span className="eyebrow">01 / ABOUT ME</span><h2>Curiosity meets<br/><em>execution.</em></h2></div>
+          <div><p>I'm Bassem Charfi, studying software engineering and information systems. I enjoy understanding how applications work from frontend interfaces to the services and infrastructure behind them.</p>
+            <p>This portfolio brings together my React workshop applications, an Express backend exercise, and a MERN project. It reflects practical work with components, state, routing, APIs, and full-stack development.</p>
+          </div>
+        </div>
+      </section>
+      <section id="projects" className="projects-section">
         <div className="container">
-          <div className="projects-header"><div><span className="eyebrow">WORKSHOP</span><h2>Projects</h2></div><span className="count">{shown.length} PROJECTS</span></div>
-          <div className="filters" aria-label="Filter projects">{choices.map(f=><button type="button" key={f} onClick={()=>setFilter(f)} aria-pressed={f===filter} className={f===filter?'selected':''}>{f}</button>)}</div>
-          <div className="project-grid">{shown.map(project=><article key={project.id} className="project-card">
-            <div className={'project-visual '+project.tone}><span className="visual-glyph" aria-hidden="true">{project.glyph}</span><span className="visual-label">{project.tag}</span></div>
-            <div className="project-content"><div className="project-top"><span>{project.tag}</span></div><h3>{project.name}</h3><div className="stack"><span>{project.stack}</span></div>{project.link && <a className="project-link" href={project.link}>Open Instagram Reels <span aria-hidden="true">↗</span></a>}</div>
-          </article>)}</div>
+          <div className="projects-header">
+            <div><span className="eyebrow">02 / SELECTED WORK</span><h2>Projects worth<br/><em>exploring.</em></h2><p>React workshops and full-stack applications.</p></div>
+            <span className="count">{shown.length} PROJECTS</span>
+          </div>
+          <div className="filters" aria-label="Filter projects">{filters.map(item=><button type="button" key={item} onClick={()=>setFilter(item)} aria-pressed={item===filter} className={item===filter?'selected':''}>{item}</button>)}</div>
+          <div className="project-grid">{shown.map(project=><ProjectCard key={project.id} project={project}/>)}</div>
+        </div>
+      </section>
+      <section id="skills" className="skills-section">
+        <div className="container skills-grid">
+          <div><span className="eyebrow">03 / TECHNICAL TOOLKIT</span><h2>The tools behind<br/><em>the work.</em></h2><p>Working across interfaces, APIs, data, and deployment.</p></div>
+          <div className="skills-list">
+            {[
+              ['Frontend','React · JavaScript · React Router · Bootstrap · CSS'],
+              ['State & Data','Redux Toolkit · Axios · REST APIs'],
+              ['Backend','Node.js · Express · EJS · MongoDB · Mongoose'],
+              ['Engineering','Git · GitHub Actions · Docker · Linux · DevOps']
+            ].map(([name,items])=><div key={name}><strong>{name}</strong><span>{items}</span></div>)}
+          </div>
+        </div>
+      </section>
+      <section id="contact" className="contact-section">
+        <div className="container">
+          <span className="eyebrow">04 / GET IN TOUCH</span>
+          <h2>Let's connect and<br/><em>build something.</em></h2>
+          <p>I'm always interested in exchanging ideas about software, infrastructure, and new technologies.</p>
+          <div className="contact-actions">
+            <a className="primary" href={'mailto:'+email}>Send an email ↗</a>
+            <a className="secondary" href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="secondary" href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+          <a className="contact-email" href={'mailto:'+email}>{email}</a>
         </div>
       </section>
     </main>
+    <footer>
+      <div className="container"><a className="mark" href="#top">bassem<span>.</span></a><span>© 2026 Bassem Charfi · Built with React</span><a href="#top">Back to top ↑</a></div>
+    </footer>
   </div>
 }
