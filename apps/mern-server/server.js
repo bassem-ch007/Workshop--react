@@ -17,10 +17,10 @@ app.get('/api/mern/health', (req, res) => {
   res.json({ status: mongoose.connection.readyState === 1 ? 'ok' : 'disconnected' })
 })
 app.use('/api/mern/trees', buildRouter(OliveTree, [
-  'name', 'origin', 'use', 'harvestSeason', 'description', 'careTips', 'image'
+  'name', 'origin', 'use', 'harvestSeason', 'description', 'careTips', 'image', 'imageSource'
 ]))
 app.use('/api/mern/techniques', buildRouter(Technique, [
-  'title', 'type', 'bestSeason', 'difficulty', 'tools', 'steps', 'benefits', 'image'
+  'title', 'type', 'bestSeason', 'difficulty', 'tools', 'steps', 'benefits', 'image', 'imageSource'
 ]))
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }))
 app.use((err, req, res, next) => {
