@@ -2,6 +2,15 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
 const base = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:4173'
+let ready = false
+for (let attempt = 0; attempt < 40; attempt += 1) {
+  try {
+    const response = await fetch(base)
+    if (response.ok) { ready = true; break }
+  } catch {}
+  await new Promise(resolve => setTimeout(resolve, 250))
+}
+if (!ready) throw new Error('Static build server did not start')
 const browser = await chromium.launch({ headless: true })
 let failures = 0
 
