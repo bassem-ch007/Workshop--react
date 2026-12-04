@@ -72,7 +72,9 @@ npm run refresh-content -w @workshop/mern-server
 
 The refresh command targets existing entries with the starter varieties' names and techniques' titles. It updates their image/credit URLs and converts literal `\\n` to actual newlines, but does not delete records or replace edited descriptions. For matched starter entries, any manually customized image URLs will be replaced, so skip the command if you want to keep your own photos.
 
-The images are external Wikimedia Commons photographs. Click the credit link on a detail page to see the file’s creator and license; some photos are **illustrative olive trees or fruits**, not photos of the exact cultivar.
+The starter library now assigns **35 distinct photo URLs**: one tree and one fruit photo for each of 14 varieties, plus one photo for each of 7 techniques. Images are linked from Wikimedia Commons and retain source-credit links. Some are representative olive trees/fruits rather than confirmed photographs of the exact cultivar. If an external image is unavailable, the UI falls back to an illustration.
+
+If you already ran the seed, run `npm run refresh-content -w @workshop/mern-server` again after pulling. It updates starter photos without deleting the MongoDB records; photos you manually customized on matching starter entries will be replaced.
 
 ### Start the application
 
