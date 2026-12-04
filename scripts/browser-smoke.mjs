@@ -40,20 +40,22 @@ try {
 
   await check('TP1: exercises and mini-store', async page => {
     await page.goto(base + '/tp1/', {waitUntil:'domcontentloaded'})
-    await page.getByRole('button', {name:/Student profile/}).click()
-    await page.getByText('My Student Space').first().waitFor()
-    await page.getByRole('button', {name:/Mini Store/}).click()
+    await page.getByText('Bassem Charfi').first().waitFor()
+    await page.getByText('Popular Recipes').first().waitFor()
     await page.getByText('Featured products').first().waitFor()
+    assert.equal(await page.locator('.tp1-tabs').count(), 0)
   })
 
   await check('TP2: FIFA players and matches', async page => {
     await page.goto(base + '/tp2/?ex=4', {waitUntil:'domcontentloaded'})
     await page.getByText('Featured players').waitFor()
     await page.getByText('Matchday', { exact: true }).first().waitFor()
+    assert.equal(await page.locator('.exercise-navigation').count(), 0)
   })
 
   await check('TP3: category filter, likes and theme', async page => {
     await page.goto(base + '/tp3/', {waitUntil:'domcontentloaded'})
+    assert.equal(await page.locator('.exercise-navigation, .tp1-tabs').count(), 0)
     await page.getByRole('button', {name:'Burgers'}).click()
     assert.equal(await page.locator('.product-card').count(), 2)
     await page.locator('.like-button').first().click()
