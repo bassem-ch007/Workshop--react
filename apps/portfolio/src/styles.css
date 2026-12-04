@@ -107,3 +107,15 @@
 @media(max-width:780px){.shell{width:calc(100% - 42px)}.header-content{min-height:68px;gap:20px}.site-header nav{gap:18px}.site-header nav a{font-size:.78rem}.header-contact{padding:10px 12px}.intro-grid{grid-template-columns:1fr;min-height:unset;padding:40px 0 70px;gap:50px}.intro-copy h1{font-size:clamp(3.6rem,11vw,6.6rem)}.intro-visual{max-width:550px;width:100%;margin:auto}.section-heading{display:block}.section-heading p{margin-top:18px}.approach-layout{grid-template-columns:1fr;gap:20px}.capability-grid{grid-template-columns:1fr;gap:12px}.capability-grid>div{min-height:150px}.connect-row{margin-top:95px}}
 @media(max-width:560px){.header-content .wordmark>span:last-child{display:none}.site-header nav{margin-left:auto}.site-header nav a{font-size:.76rem}.header-contact{font-size:.74rem}.header-contact span{margin-left:4px}.hero-index>span:last-child{display:none}.intro-copy h1{font-size:clamp(3.4rem,12vw,5rem)}.intro-lead{font-size:.98rem}.intro-actions{gap:20px}.terminal-body{font-size:.73rem;line-height:2.05;padding-left:10px}.line-number{width:27px}.work-section,.approach-section{padding:80px 0}.work-toolbar{align-items:start;flex-direction:column}.work-grid{grid-template-columns:1fr}.section-heading h2,.approach-layout h2{font-size:clamp(3rem,11vw,4.2rem)}.hero-bottom{font-size:.63rem}.hero-bottom b{margin:0 4px}.hero-bottom>a{display:none}.closing-section{padding:90px 0 20px}.closing-inner>h2{font-size:clamp(3.4rem,12vw,5rem)}.connect-row{flex-direction:column;align-items:start;gap:22px}.dialog-panel{padding:34px 23px}.dialog-panel h2{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* The full-stack build gets a wider, editorial feature rather than another identical tile. */
+@media(min-width:1101px){
+  .work-grid{grid-auto-flow:dense}
+  .work-card.work-featured{grid-column:span 2;display:grid;grid-template-columns:.9fr 1.1fr;min-height:450px}
+  .work-featured .project-art{height:auto;min-height:100%}
+  .work-featured .art-object{width:155px;height:155px}
+  .work-featured .art-object span{font-size:6.5rem}
+  .work-featured .project-info{padding:35px 37px}
+  .work-featured .project-heading h3{font-size:2.4rem}
+  .work-featured .project-info p{font-size:1rem}
+}
