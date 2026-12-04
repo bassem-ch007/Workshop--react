@@ -9,6 +9,12 @@ for(const app of frontends){
   console.log(`Building ${app}...`)
   execFileSync(npm,['run','build','-w',`@workshop/${app}`,'--','--base',`/${app}/`,'--outDir',`../../dist/${app}`],{stdio:'inherit',env:{...process.env,VITE_BASE_PATH:`/${app}`}})
 }
+// Each TP1 exercise has its own physical entrypoint. This makes direct links
+// resolvable by static hosts even when SPA rewrite rules are not applied.
+for (const app of ['student-space','tasty-moments','my-store']) {
+  mkdirSync(`dist/tp1/${app}`, { recursive: true })
+  cpSync('dist/tp1/index.html', `dist/tp1/${app}/index.html`)
+}
 // Reels is published as /social/ instead of /reels/.
 execFileSync(npm,['run','build','-w','@workshop/reels','--','--base','/social/','--outDir','../../dist/social'],{stdio:'inherit',env:{...process.env,VITE_BASE_PATH:'/social/'}})
 cpSync('apps/portal','dist',{recursive:true})
