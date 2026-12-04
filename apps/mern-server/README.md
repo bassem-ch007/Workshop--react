@@ -1,5 +1,26 @@
 # MERN API server
 
-Express + Mongoose CRUD API under `/api/mern/users` and `/api/mern/products`, plus `/api/mern/health`. Requires MongoDB. Copy `.env.example` to `.env`, set `MONGODB_URI` and `CORS_ORIGIN`, then run `npm run dev -w @workshop/mern-server` (defaults to port 5001). All model fields reflect the professor's reference repository; the hardcoded credentials in the professor's source were *not* carried over.
+Express + Mongoose CRUD API under `/api/mern/users` and `/api/mern/products`, plus `/api/mern/health`.
 
-This is a classroom CRUD demonstration without authentication. Do not expose its write endpoints on a public internet server before adding authentication, authorization and rate limiting.
+## WSL configuration
+
+Keep settings in `apps/mern-server/.env` (not in terminal environment-variable overrides).
+
+```bash
+cp -n apps/mern-server/.env.example apps/mern-server/.env
+```
+
+The `.env.example` file includes a one-line Docker command as a comment to create `workshop-mongo` with the persistent `workshop-mongo-data` volume. Run that command in WSL, **not** inside the `.env` file.
+
+```ini
+PORT=5001
+MONGODB_URI=mongodb://127.0.0.1:27017/workshop
+CORS_ORIGIN=http://localhost:5173
+```
+
+```bash
+npm run dev -w @workshop/mern-server
+curl http://localhost:5001/api/mern/health
+```
+
+This is a classroom CRUD demonstration without authentication. Do not expose its write endpoints publicly.
