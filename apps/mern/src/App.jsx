@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Route, Routes, useParams, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { trees, techniques } from './store.js'
 
@@ -117,7 +117,6 @@ function Editor({ kind, item, onClose }) {
 
 function CollectionPage({ kind, category }) {
   const dispatch = useDispatch()
-  const navigate = useNavigate()
   const { items, status } = useSelector(state => state[kind])
   const service = getService(kind)
   const [search, setSearch] = useState('')
