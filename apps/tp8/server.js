@@ -6,7 +6,7 @@ const port = Number(process.env.PORT || 5000)
 app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'))
 app.use(express.json({ limit: '20kb' }))
-app.use(express.static(path.join(__dirname, 'public')))
+app.use(express.static(path.join(__dirname, 'public'), { index: false }))
 app.use('/api', userRoutes)
 app.get('/', (req,res)=>res.render('home', { title: 'Express Workshop', port }))
 app.get('/shop', (req,res)=>{
