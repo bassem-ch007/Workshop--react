@@ -36,7 +36,7 @@ npm run dev -w @workshop/portfolio
 npm run build
 ```
 
-The consolidated build produces `dist/` with a landing portal plus isolated frontend subpaths `/tp1/` through `/tp8/`, `/mern/`, `/reels/`, `/portfolio/`. `apps/tp8` is an actual Node/EJS server, while its deployed static `/tp8/` route is **only a backend overview**. Likewise, `/mern/` defaults to an **in-memory demo** unless a hosted backend is configured. These limitations are labeled rather than hidden.
+The **Vercel static build** produces `dist/` with the portal and independent frontend routes `/tp1/` through `/tp7/`, `/reels/`, and `/portfolio/`. TP8 (Express/EJS) and MERN (Express/MongoDB) remain in this repository for **local execution with Docker Compose**, not in the Vercel output. The portal and portfolio link to their GitHub source rather than claiming that the live backends exist.
 
 ## MERN
 
@@ -52,7 +52,7 @@ The reference is [FatmaBenAissa/MERN-FIGL3](https://github.com/FatmaBenAissa/MER
 
 ## CI and deployment
 
-GitHub Actions builds every static application and checks the backend. The `vercel.json` deploys only the static `dist/` subtree. Backend services need separately provisioned Node hosting (and MongoDB for MERN). Vercel installation/deployment remains a user-controlled action, not implied by CI success.
+GitHub Actions builds every static application and checks the backend. The root `vercel.json` deploys only static frontend assets in `dist/`. Use Vercel project root `/`, Framework Preset **Other**, Build Command `npm run build`, and Output Directory `dist`. TP8 and MERN backends are reserved for local Docker Compose; they are still validated in GitHub Actions. Vercel deployment requires your own connected Vercel project; a green GitHub CI run does not verify it.
 
 ## Assignment compliance
 
