@@ -32,13 +32,25 @@
       "destination": "/tp7/index.html"
     },
     {
-      "source": "/reels/:path*",
-      "destination": "/reels/index.html"
-    },
-    {
       "source": "/portfolio/:path*",
       "destination": "/portfolio/index.html"
+    },
+    {
+      "source": "/social/:path*",
+      "destination": "/social/index.html"
     }
   ],
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/reels",
+      "destination": "/social/",
+      "permanent": true
+    },
+    {
+      "source": "/reels/:path*",
+      "destination": "/social/",
+      "permanent": true
+    }
+  ]
 }
