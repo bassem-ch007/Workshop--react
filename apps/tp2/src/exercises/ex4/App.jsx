@@ -74,10 +74,6 @@ export default function App() {
     <main className="page-container">
       <header className="football-navbar">
         <span className="football-brand">MATCH<span>DAY.</span></span>
-        <nav aria-label="Football sections">
-          <a href="#players">Players</a>
-          <a href="#matches">Matches</a>
-        </nav>
       </header>
 
       <section className="hero">
