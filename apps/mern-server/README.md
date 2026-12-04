@@ -30,7 +30,9 @@ CORS_ORIGIN=http://localhost:5173
 
 The **seed** command inserts 14 olive varieties and 7 techniques when their respective collections are empty. It is safe to run again against an existing nonempty collection: it skips it. It does not drop any collection or modify the old `users` and `products` data.
 
-The seed photographs link to Wikimedia Commons; `imageSource` identifies the original file and its photo/license information. Some images represent olive trees generally, not the exact cultivar.
+The seed photographs link to Wikimedia Commons; `imageSource` and `fruitImageSource` identify original file pages and license information. Olive varieties have separate `image` (tree) and `fruitImage` (olives) fields. Some photos illustrate olive trees generally, rather than the exact cultivar.
+
+After upgrading an existing database, run `npm run refresh-content -w @workshop/mern-server` once to update starter photo URLs and replace literal `\\n` in saved technique stories with actual line breaks. This command does not erase collections or change user-written descriptions, but replaces images for matching starter records.
 
 ## Checks
 
