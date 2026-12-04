@@ -1,52 +1,86 @@
-# Northstar — MERN Workshop
+# The Little Olive Book
 
-Adapted from the professor's MERN-FIGL3 reference: user and product collections, React frontend, React Router DOM, Redux Toolkit, Axios, Express, Mongoose and MongoDB.
+An illustrated educational MERN CRUD application about olive tree varieties, pruning and grafting.
 
-## Local WSL setup
+The project **replaces the previous Northstar frontend** in the same `apps/mern` folder. Its architecture and complexity are intentionally simple: React Router (4 routes), Redux Toolkit, Axios, Express, Mongoose and MongoDB.
 
-Configuration is stored in the two local `.env` files. **Do not pass configuration values as environment-variable overrides in the terminal.** Copy the examples once, then edit those files manually if needed:
+## Four pages
+
+- `/` — home and chapter introduction
+- `/trees` — olive varieties: create, read, update and delete
+- `/techniques` — pruning and grafting techniques: create, read, update and delete
+- `/about` — a short educational guide
+
+Add/edit happens in a modal; read more uses expandable cards. The cheerful illustration style uses CSS and emoji, with an optional image URL for each entry. No image upload service or authentication is needed.
+
+## MongoDB collections
+
+- `olivetrees`: name, origin, use, harvestSeason, description, careTips, image
+- `techniques`: title, type, bestSeason, difficulty, tools, steps, benefits, image
+
+The previous `users` and `products` collections are **not deleted or changed**. New data uses different collections; nothing is copied automatically from the old records.
+
+## Run in WSL
 
 ```bash
 cd ~/projects/Workshop--react
+git pull origin main
 npm install
 cp -n apps/mern-server/.env.example apps/mern-server/.env
 cp -n apps/mern/.env.example apps/mern/.env
 ```
 
-The backend `.env.example` includes the Docker commands as comments. Run them in the terminal to prepare MongoDB:
+The existing MongoDB container can be reused:
 
 ```bash
-docker pull mongo:7
-docker run -d --name workshop-mongo --restart unless-stopped -p 127.0.0.1:27017:27017 -v workshop-mongo-data:/data/db mongo:7
+docker start workshop-mongo
 docker exec workshop-mongo mongosh --quiet --eval 'db.adminCommand({ping:1})'
 ```
 
-If `workshop-mongo` already exists, use `docker start workshop-mongo` instead of `docker run`.
+If the container doesn't exist yet, the Docker creation command is documented as a comment in `apps/mern-server/.env.example`.
 
-Start the backend in one terminal:
+Backend terminal:
 
 ```bash
 npm run dev -w @workshop/mern-server
+curl http://localhost:5001/api/mern/health
 ```
 
-Check `http://localhost:5001/api/mern/health`; it should return `{"status":"ok"}`.
-
-Start the frontend in a second terminal:
+Frontend terminal:
 
 ```bash
 npm run dev -w @workshop/mern
 ```
 
-Visit `http://localhost:5173/`. The frontend setting stays:
+Open `http://localhost:5173/`.
+
+### Environment files
+
+`apps/mern-server/.env`:
+
+```ini
+PORT=5001
+MONGODB_URI=mongodb://127.0.0.1:27017/workshop
+CORS_ORIGIN=http://localhost:5173
+```
+
+`apps/mern/.env`:
 
 ```ini
 VITE_API_URL=http://localhost:5001/api/mern
 ```
 
-The backend uses `PORT=5001`, `MONGODB_URI=mongodb://127.0.0.1:27017/workshop`, and `CORS_ORIGIN=http://localhost:5173`.
+Keep the values in these files; edit them manually if needed. Don't pass inline environment overrides.
 
-## Demo mode versus connected mode
+### Connected versus demo mode
 
-The hosted static frontend defaults to an in-memory demo when `VITE_API_URL` is not configured. In your WSL setup, the local frontend `.env` enables connected mode, where the Express backend persists CRUD changes in MongoDB. Restart Vite after manually changing its `.env` file.
+With the frontend URL configured, the app starts in **Connected to MongoDB** mode. Refreshing reloads persistent entries from the backend. Use the button at the bottom to try the temporary sample book. Without an API URL, the static preview runs in demo mode automatically; changes disappear after refresh.
 
-`.env` files are excluded from Git; only safe `.env.example` templates are committed. Never commit MongoDB credentials. This classroom application has no authentication, so do not expose its write API publicly.
+### Verify the API
+
+```bash
+curl http://localhost:5001/api/mern/trees
+curl http://localhost:5001/api/mern/techniques
+```
+
+Run model tests with `npm run test -w @workshop/mern-server`. The integration tests use a disposable `workshop_integration_test` MongoDB database and **delete that test database**, never the `workshop` database. This classroom project has no authentication: do not expose its write endpoints publicly.
