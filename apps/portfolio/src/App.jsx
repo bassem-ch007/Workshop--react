@@ -1,165 +1,182 @@
-import {useState} from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-const linkedin='https://www.linkedin.com/in/bassem-charfi-61994933a/'
-const github='https://github.com/bassem-ch007'
-const email='bassem.charfi007@gmail.com'
-const projects=[
-  {id:'01',category:'React',name:'TP1 · Introduction to React',tag:'TP01',link:'/tp1/',summary:'Three independent applications: Student Space, Tasty Moments, and myStore.',stack:['JSX','Components','React-Bootstrap'],tone:'warm',glyph:'✳',status:'Live'},
-  {id:'02',category:'React',name:'FIFA Matchday',tag:'TP02',link:'/tp2/',summary:'Player profiles and football match cards composed using props and reusable components.',stack:['Props','Components','Lists'],tone:'green',glyph:'◉',status:'Live'},
-  {id:'03',category:'React',name:'Food App',tag:'TP03',link:'/tp3/',summary:'An interactive food collection with category filtering, favorites, and theme switching.',stack:['useState','Filtering','UI'],tone:'orange',glyph:'♨',status:'Live'},
-  {id:'04',category:'React',name:'Wanderly Destinations',tag:'TP04',link:'/tp4/',summary:'Discover destinations, filter by rating, and add new destinations using hooks and forms.',stack:['Hooks','Forms','React-Bootstrap'],tone:'aqua',glyph:'✧',status:'Live'},
-  {id:'05',category:'React',name:'Wanderly Explorer',tag:'TP05',link:'/tp5/',summary:'A multi-page travel application with routes and destination details.',stack:['React Router','Navigation','useParams'],tone:'blue',glyph:'✺',status:'Live'},
-  {id:'06',category:'State',name:'GameVault',tag:'TP06',link:'/tp6/',summary:'A personal game collection featuring create, edit, search, and delete workflows.',stack:['Redux Toolkit','CRUD','State'],tone:'violet',glyph:'◆',status:'Live'},
-  {id:'07',category:'API',name:'ContactBook',tag:'TP07',link:'/tp7/',summary:'Searchable contact cards populated from a public demonstration API.',stack:['Axios','API','useEffect'],tone:'teal',glyph:'♧',status:'Live'},
-  {id:'08',category:'Backend',name:'Express Lab',tag:'TP08',source:'https://github.com/bassem-ch007/Workshop--react/tree/main/apps/tp8',summary:'Server-side routes and template rendering, designed to run locally.',stack:['Node.js','Express','EJS'],tone:'navy',glyph:'⌘',status:'Local'},
-  {id:'09',category:'Full Stack',name:'Northstar · MERN',tag:'MERN',source:'https://github.com/bassem-ch007/Workshop--react/tree/main/apps/mern',summary:'A full-stack users and products dashboard with MongoDB persistence and a REST backend.',stack:['MongoDB','Express','React','Node.js'],tone:'steel',glyph:'✦',status:'Local'},
-  {id:'10',category:'React',name:'Instagram Reels',tag:'SOCIAL',summary:'A responsive, video-focused social interface.',stack:['React','Video','CSS'],tone:'pink',glyph:'▣',status:'Live',link:'/social/'}
-]
-const filters=['All','React','State','API','Backend','Full Stack']
-
-function ProjectCard({project,onLocal}) {
-  const content=<>
-    <div className={'project-visual '+project.tone}><span className="visual-glyph" aria-hidden="true">{project.glyph}</span><span className="visual-label">{project.tag} / WORKSHOP</span></div>
-    <div className="project-content">
-      <div className="project-top"><span>{project.category.toUpperCase()}</span><span>{project.status==='Local'?'LOCAL PROJECT':project.id+' / 10'}</span></div>
-      <h3>{project.name}</h3>
-      <p>{project.summary}</p>
-      <div className="stack">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
-      <span className="project-card-action">{project.link ? 'Explore project ↗' : 'View project details ↗'}</span>
-    </div>
-  </>
-  return project.link
-    ? <a className="project-card project-card-clickable" href={project.link} aria-label={'Open '+project.name}>{content}</a>
-    : <button type="button" className="project-card project-card-clickable project-card-button" onClick={()=>onLocal(project)} aria-label={'View details for '+project.name}>{content}</button>
+const contact = {
+  linkedin: 'https://www.linkedin.com/in/bassem-charfi-61994933a/',
+  github: 'https://github.com/bassem-ch007',
+  email: 'bassem.charfi007@gmail.com',
 }
 
-function CodePanel() {
-  return <div className="code-panel" aria-label="Software developer profile code illustration">
-    <div className="code-panel-top"><span className="code-panel-dots" aria-hidden="true"><i/><i/><i/></span><span>developer.js</span><span className="code-panel-language">JavaScript</span></div>
-    <div className="code-panel-body">
-      <div><span className="code-keyword">const</span> developer = {'{'}</div>
-      <div className="code-indent">name: <span className="code-value">'Bassem Charfi'</span>,</div>
-      <div className="code-indent">role: <span className="code-value">'Software Engineer'</span>,</div>
-      <div className="code-indent">focus: [<span className="code-value">'Full Stack'</span>, <span className="code-value">'DevOps'</span>],</div>
-      <div className="code-indent">stack: [<span className="code-value">'React'</span>, <span className="code-value">'Node.js'</span>],</div>
-      <div className="code-indent">curiosity: <span className="code-number">true</span></div>
-      <div>{'}'};</div>
-      <div className="code-comment">// learn · build · improve</div>
+const projects = [
+  { id:'01', name:'Three ways to begin', tag:'TP01', label:'Introduction to React', category:'React', detail:'A trio of standalone apps: Student Space, Tasty Moments and myStore.', skills:['JSX','Components','Bootstrap'], href:'/tp1/', motif:'intro', mark:'01' },
+  { id:'02', name:'Matchday', tag:'TP02', label:'Components & props', category:'React', detail:'Football player profiles and match cards assembled from reusable components.', skills:['Props','Composition','Lists'], href:'/tp2/', motif:'football', mark:'02' },
+  { id:'03', name:'Food App', tag:'TP03', label:'Interactive state', category:'React', detail:'A menu with categories, favorites, and an instantly switchable theme.', skills:['useState','Filtering'], href:'/tp3/', motif:'food', mark:'03' },
+  { id:'04', name:'Wanderly', tag:'TP04', label:'React hooks', category:'React', detail:'A destination collection with filters and a form for adding new places.', skills:['Hooks','Forms'], href:'/tp4/', motif:'travel', mark:'04' },
+  { id:'05', name:'Travel Explorer', tag:'TP05', label:'Client-side routing', category:'React', detail:'Explore detailed destination pages with React Router.', skills:['React Router','useParams'], href:'/tp5/', motif:'explorer', mark:'05' },
+  { id:'06', name:'GameVault', tag:'TP06', label:'Global state management', category:'State & API', detail:'A personal game library with Redux-powered search and CRUD operations.', skills:['Redux Toolkit','CRUD'], href:'/tp6/', motif:'game', mark:'06' },
+  { id:'07', name:'ContactBook', tag:'TP07', label:'Consuming an API', category:'State & API', detail:'A searchable directory populated from an external demonstration API.', skills:['Axios','REST API'], href:'/tp7/', motif:'contacts', mark:'07' },
+  { id:'08', name:'Express Lab', tag:'TP08', label:'Server-side foundations', category:'Backend', detail:'HTTP endpoints, routes and server-rendered EJS templates.', skills:['Express','EJS','Node.js'], source:'https://github.com/bassem-ch007/Workshop--react/tree/main/apps/tp8', motif:'express', mark:'08' },
+  { id:'09', name:'Northstar', tag:'MERN', label:'Full-stack application', category:'Full Stack', detail:'A complete dashboard for managing users and products, with an Express API and MongoDB persistence.', skills:['MongoDB','Express','React','Node.js'], source:'https://github.com/bassem-ch007/Workshop--react/tree/main/apps/mern', motif:'mern', mark:'09' },
+  { id:'10', name:'Reels', tag:'SOCIAL', label:'Social interface', category:'React', detail:'A responsive, video-first interface focused on visual interaction.', skills:['React','Video UI'], href:'/social/', motif:'social', mark:'10' },
+]
+
+const categories = ['All work','React','State & API','Backend','Full Stack']
+
+function Portrait() {
+  const [failed,setFailed] = useState(false)
+  return <div className="identity-photo">
+    {failed
+      ? <span aria-label="Bassem Charfi">BC</span>
+      : <img src="https://github.com/bassem-ch007.png" onError={()=>setFailed(true)} alt="Bassem Charfi profile portrait"/>}
+  </div>
+}
+
+function CodeWindow() {
+  return <div className="terminal" aria-label="Developer profile code illustration">
+    <div className="terminal-head"><div className="window-dots" aria-hidden="true"><i/><i/><i/></div><span>profile.ts</span><span className="terminal-mode">● ACTIVE</span></div>
+    <div className="terminal-body">
+      <div><span className="line-number">01</span><span className="syntax-purple">const</span> bassem = {'{'}</div>
+      <div><span className="line-number">02</span>  role: <span className="syntax-lime">'software engineer'</span>,</div>
+      <div><span className="line-number">03</span>  interests: [</div>
+      <div><span className="line-number">04</span>    <span className="syntax-lime">'full stack'</span>,</div>
+      <div><span className="line-number">05</span>    <span className="syntax-lime">'devops'</span>,</div>
+      <div><span className="line-number">06</span>    <span className="syntax-lime">'AI systems'</span></div>
+      <div><span className="line-number">07</span>  ],</div>
+      <div><span className="line-number">08</span>  keepLearning: <span className="syntax-amber">true</span></div>
+      <div><span className="line-number">09</span>{'}'}</div>
+      <div className="terminal-cursor"><span className="line-number">10</span><span className="cursor-block">▋</span></div>
     </div>
   </div>
 }
 
-function LocalProjectModal({project,onClose}) {
-  if(!project) return null
-  return <div className="portfolio-modal-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
-    <section role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title" className="portfolio-modal">
-      <button className="portfolio-modal-close" aria-label="Close project details" type="button" onClick={onClose}>×</button>
-      <span className="eyebrow">{project.tag} · LOCAL PROJECT</span>
-      <h2 id="portfolio-modal-title">{project.name}</h2>
-      <p>{project.summary}</p>
-      <p>This project uses a local backend and is not deployed as a public web application.</p>
-      <div className="stack">{project.stack.map(item=><span key={item}>{item}</span>)}</div>
-      <div className="portfolio-modal-actions">
-        <a href={project.source} target="_blank" rel="noreferrer" className="primary">View project source ↗</a>
-        <button type="button" onClick={onClose} className="secondary">Close</button>
-      </div>
+function ProjectArt({project}) {
+  return <div className={'project-art art-'+project.motif} aria-hidden="true">
+    <div className="art-outline"/>
+    <span className="art-mark">{project.mark}</span>
+    <div className="art-object"><span>{project.motif==='game'?'✦':project.motif==='social'?'▶':project.motif==='mern'?'⬡':project.motif==='food'?'◌':project.motif==='football'?'◉':project.motif==='contacts'?'✳':project.motif==='express'?'⌘':project.motif==='travel'?'✧':project.motif==='explorer'?'◎':'◆'}</span></div>
+    <span className="art-caption">{project.label}</span>
+  </div>
+}
+
+function ProjectCard({project,onLocal}) {
+  const inner = <>
+    <ProjectArt project={project}/>
+    <div className="project-info">
+      <div className="project-meta"><span>{project.tag} <span className="meta-separator">/</span> {project.label}</span><span className={project.href?'status-live':'status-local'}>{project.href?'LIVE':'LOCAL'}</span></div>
+      <div className="project-heading"><h3>{project.name}</h3><span className="project-arrow" aria-hidden="true">↗</span></div>
+      <p>{project.detail}</p>
+      <div className="project-tags">{project.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
+    </div>
+  </>
+  return project.href
+    ? <a className={'work-card '+(project.tag==='MERN'?'work-featured':'')} href={project.href} aria-label={'Open '+project.name}>{inner}</a>
+    : <button type="button" className={'work-card work-card-button '+(project.tag==='MERN'?'work-featured':'')} onClick={()=>onLocal(project)} aria-label={'View details for '+project.name}>{inner}</button>
+}
+
+function LocalProjectDialog({project,onClose}) {
+  const closeRef=useRef(null)
+  useEffect(()=>{
+    if(!project)return
+    const oldOverflow=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    closeRef.current?.focus()
+    const onKey=e=>{if(e.key==='Escape')onClose()}
+    window.addEventListener('keydown',onKey)
+    return ()=>{document.body.style.overflow=oldOverflow;window.removeEventListener('keydown',onKey)}
+  },[project,onClose])
+  if(!project)return null
+  return <div className="dialog-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
+    <section className="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="portfolio-modal-title">
+      <button ref={closeRef} type="button" className="dialog-dismiss" aria-label="Close project details" onClick={onClose}>×</button>
+      <span className="kicker">{project.tag} / LOCAL PROJECT</span>
+      <h2 id="portfolio-modal-title">{project.name}<span className="accent-period">.</span></h2>
+      <p>{project.detail}</p>
+      <p>This project runs locally with its backend services, so there is no public live demo.</p>
+      <div className="dialog-tags">{project.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
+      <a className="action-primary" href={project.source} target="_blank" rel="noreferrer">View project source <span aria-hidden="true">↗</span></a>
     </section>
   </div>
 }
 
-function ProfilePortrait() {
-  const [failed,setFailed]=useState(false)
-  return <div className="portrait-wrapper">
-    <div className="portrait-glow" aria-hidden="true"/>
-    <div className="portrait-frame">
-      {failed ? <div className="portrait-fallback" aria-label="Bassem Charfi">BC</div> :
-      <img src="https://github.com/bassem-ch007.png" alt="Bassem Charfi profile avatar" onError={()=>setFailed(true)}/>}
-    </div>
-    <div className="portrait-caption"><span className="caption-dot" aria-hidden="true"/> Bassem Charfi <span>· Software Engineering</span></div>
-  </div>
-}
-
 export default function App() {
-  const [filter,setFilter]=useState('All')
+  const [category,setCategory]=useState('All work')
   const [localProject,setLocalProject]=useState(null)
-  const shown=filter==='All'?projects:projects.filter(p=>p.category===filter)
+  const filtered=category==='All work'?projects:projects.filter(p=>p.category===category)
+  const closeDialog=()=>setLocalProject(null)
+
   return <div className="portfolio">
-    <header className="nav">
-      <div className="container">
-        <a className="mark" href="#top" aria-label="Back to top">bassem<span>.</span></a>
-        <nav aria-label="Portfolio sections">
-          <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-        </nav>
-        <a className="nav-cta" href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <header className="site-header">
+      <div className="shell header-content">
+        <a className="wordmark" href="#top" aria-label="Bassem Charfi — home"><span className="wordmark-icon">b<span>.</span></span><span>BASSEM CHARFI</span></a>
+        <nav aria-label="Page navigation"><a href="#work">Work</a><a href="#approach">About</a></nav>
+        <a className="header-contact" href={'mailto:'+contact.email}>Let's talk <span aria-hidden="true">↗</span></a>
       </div>
     </header>
+
     <main id="top">
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <div className="availability"><span className="pulse" aria-hidden="true"/> SOFTWARE ENGINEERING · FIGL3</div>
-            <h1>Hi, I'm Bassem.<br/>I build <em>practical software.</em></h1>
-            <p>Welcome to my portfolio. I'm a software engineering student interested in full-stack development, DevOps, and building reliable systems. Here's a selection of the applications I've built while learning and experimenting.</p>
-            <div className="hero-buttons">
-              <a className="primary" href="#projects">Explore projects ↘</a>
-              <a className="secondary" href={linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+      <section className="intro-section">
+        <div className="shell">
+          <div className="hero-index"><span><i className="signal-dot"/> SOFTWARE ENGINEERING / FIGL3</span><span>SELECTED WORK · 2026</span></div>
+          <div className="intro-grid">
+            <div className="intro-copy">
+              <span className="kicker">HELLO, I'M BASSEM</span>
+              <h1>Ideas into<br/><span className="headline-highlight">working</span><br/>systems<span className="accent-period">.</span></h1>
+              <p className="intro-lead">Software engineering student building across interfaces, APIs, and infrastructure. I like the details that turn a good idea into something that actually works.</p>
+              <div className="intro-actions">
+                <a className="action-primary" href="#work">Explore the work <span aria-hidden="true">↘</span></a>
+                <span className="intro-action-note">Scroll to explore <span aria-hidden="true">↓</span></span>
+              </div>
             </div>
-            <div className="hero-socials" aria-label="Contact links">
-              <a href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href={'mailto:'+email}>Email ↗</a>
+            <div className="intro-visual">
+              <div className="portrait-label"><Portrait/><div><strong>Bassem Charfi</strong><span>Software Engineering · Tunisia</span></div></div>
+              <CodeWindow/>
+              <div className="visual-footnote"><span>01 / BUILD</span><span>02 / LEARN</span><span>03 / IMPROVE</span></div>
             </div>
           </div>
-          <div className="hero-aside"><ProfilePortrait/><CodePanel/></div>
+          <div className="hero-bottom"><span>FRONTEND <b>+</b> BACKEND <b>+</b> SYSTEMS</span><a href="#work">DISCOVER PROJECTS <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
-      <section id="about" className="about-section">
-        <div className="container about-grid">
-          <div><span className="eyebrow">01 / ABOUT ME</span><h2>Curiosity meets<br/><em>execution.</em></h2></div>
-          <div><p>I'm Bassem Charfi, studying software engineering and information systems. I enjoy understanding how applications work from frontend interfaces to the services and infrastructure behind them.</p>
-            <p>This portfolio brings together my React workshop applications, an Express backend exercise, and a MERN project. It reflects practical work with components, state, routing, APIs, and full-stack development.</p>
+
+      <section className="work-section" id="work">
+        <div className="shell">
+          <div className="section-topline"><span className="kicker">01 / PROJECT INDEX</span><span>{String(projects.length).padStart(2,'0')} PROJECTS</span></div>
+          <div className="section-heading"><h2>Selected <em>work.</em></h2><p>From the fundamentals of React to a complete MERN stack. Each project is an exercise in making concepts tangible.</p></div>
+          <div className="work-toolbar">
+            <div className="filter-tabs" aria-label="Filter projects">{categories.map(item=><button key={item} type="button" className={category===item?'active':''} aria-pressed={category===item} onClick={()=>setCategory(item)}>{item}</button>)}</div>
+            <span className="results-count">{String(filtered.length).padStart(2,'0')} SHOWN</span>
+          </div>
+          <div className="work-grid">{filtered.map(project=><ProjectCard key={project.id} project={project} onLocal={setLocalProject}/>)}</div>
+        </div>
+      </section>
+
+      <section className="approach-section" id="approach">
+        <div className="shell">
+          <div className="section-topline"><span className="kicker">02 / BEHIND THE WORK</span><span>THE APPROACH</span></div>
+          <div className="approach-layout">
+            <div><h2>Curious by nature.<br/><em>Practical by design.</em></h2></div>
+            <div className="approach-copy"><p>I study software engineering and information systems. The part I enjoy most is connecting the layers: a useful interface, a dependable API, and the systems that keep everything running.</p><p>These workshop projects trace that learning path—from React components and state to routing, API integration, Express and MongoDB.</p></div>
+          </div>
+          <div className="capability-grid">
+            <div><span>01 — INTERFACES</span><strong>React · JavaScript · CSS</strong><p>Intuitive experiences built from reusable components.</p></div>
+            <div><span>02 — APPLICATIONS</span><strong>Node.js · Express · MongoDB</strong><p>Backends, data, and the decisions connecting them.</p></div>
+            <div><span>03 — ENGINEERING</span><strong>Docker · Linux · DevOps</strong><p>Understanding the environment beyond the code.</p></div>
           </div>
         </div>
       </section>
-      <section id="projects" className="projects-section">
-        <div className="container">
-          <div className="projects-header">
-            <div><span className="eyebrow">02 / SELECTED WORK</span><h2>Projects worth<br/><em>exploring.</em></h2><p>React workshops and full-stack applications.</p></div>
-            <span className="count">{shown.length} PROJECTS</span>
+
+      <section className="closing-section" id="contact">
+        <div className="shell closing-inner">
+          <span className="kicker">03 / NEXT CONVERSATION</span>
+          <h2>Have an idea?<br/><em>Let's build it.</em></h2>
+          <p>Always happy to connect about software engineering, infrastructure and interesting technical problems.</p>
+          <a className="closing-email" href={'mailto:'+contact.email}>{contact.email} <span aria-hidden="true">↗</span></a>
+          <div className="connect-row">
+            <span>FIND ME ELSEWHERE</span>
+            <div><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a></div>
           </div>
-          <div className="filters" aria-label="Filter projects">{filters.map(item=><button type="button" key={item} onClick={()=>setFilter(item)} aria-pressed={item===filter} className={item===filter?'selected':''}>{item}</button>)}</div>
-          <div className="project-grid">{shown.map(project=><ProjectCard key={project.id} project={project} onLocal={setLocalProject}/>)}</div>
-        </div>
-      </section>
-      <section id="skills" className="skills-section">
-        <div className="container skills-grid">
-          <div><span className="eyebrow">03 / TECHNICAL TOOLKIT</span><h2>The tools behind<br/><em>the work.</em></h2><p>Working across interfaces, APIs, data, and deployment.</p></div>
-          <div className="skills-list">
-            {[
-              ['Frontend','React · JavaScript · React Router · Bootstrap · CSS'],
-              ['State & Data','Redux Toolkit · Axios · REST APIs'],
-              ['Backend','Node.js · Express · EJS · MongoDB · Mongoose'],
-              ['Engineering','Git · GitHub Actions · Docker · Linux · DevOps']
-            ].map(([name,items])=><div key={name}><strong>{name}</strong><span>{items}</span></div>)}
-          </div>
-        </div>
-      </section>
-      <section id="contact" className="contact-section">
-        <div className="container">
-          <span className="eyebrow">04 / GET IN TOUCH</span>
-          <h2>Let's connect and<br/><em>build something.</em></h2>
-          <p>I'm always interested in exchanging ideas about software, infrastructure, and new technologies.</p>
-          <div className="contact-actions">
-            <a className="primary" href={'mailto:'+email}>Send an email ↗</a>
-            <a className="secondary" href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a className="secondary" href={github} target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-          <a className="contact-email" href={'mailto:'+email}>{email}</a>
         </div>
       </section>
     </main>
-    <footer>
-      <div className="container"><a className="mark" href="#top">bassem<span>.</span></a><span>© 2026 Bassem Charfi · Built with React</span><a href="#top">Back to top ↑</a></div>
-    </footer>
-    <LocalProjectModal project={localProject} onClose={()=>setLocalProject(null)}/>
+    <footer className="site-footer"><div className="shell"><a className="wordmark" href="#top">b<span>.</span></a><span>© 2026 Bassem Charfi</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+    <LocalProjectDialog project={localProject} onClose={closeDialog}/>
   </div>
 }
