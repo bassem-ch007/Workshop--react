@@ -181,7 +181,6 @@ function CollectionPage({ kind, category }) {
 
 function DetailPage({ kind }) {
   const { id } = useParams()
-  const navigate = useNavigate()
   const dispatch = useDispatch()
   const state = useSelector(store => store[kind])
   const service = getService(kind)
