@@ -38,13 +38,33 @@ try {
     assert.equal(await page.locator('main a').count(), 0)
   })
 
-  await check('TP1: exercises and mini-store', async page => {
+  await check('TP1: landing routes to three independent applications', async page => {
     await page.goto(base + '/tp1/', {waitUntil:'domcontentloaded'})
+    await page.getByRole('heading', {name:/Three applications/}).waitFor()
+    for (const slug of ['student-space','tasty-moments','my-store']) {
+      assert.equal(await page.locator('a[href="/tp1/'+slug+'/"]').count(),1)
+    }
+    assert.equal(await page.getByText('Popular Recipes').count(),0)
+    assert.equal(await page.getByText('Featured products').count(),0)
+  })
+
+  await check('TP1: Student Space independent route', async page => {
+    await page.goto(base + '/tp1/student-space/', {waitUntil:'domcontentloaded'})
     await page.getByRole('heading', {name:'My Student Space'}).waitFor()
     await page.getByText('Bassem Charfi').first().waitFor()
+    assert.equal(await page.getByText('Featured products').count(),0)
+  })
+
+  await check('TP1: Tasty Moments independent route', async page => {
+    await page.goto(base + '/tp1/tasty-moments/', {waitUntil:'domcontentloaded'})
     await page.getByText('Popular Recipes').first().waitFor()
+    assert.equal(await page.getByText('Featured products').count(),0)
+  })
+
+  await check('TP1: Mini Store independent route', async page => {
+    await page.goto(base + '/tp1/my-store/', {waitUntil:'domcontentloaded'})
     await page.getByText('Featured products').first().waitFor()
-    assert.equal(await page.locator('.tp1-tabs').count(), 0)
+    assert.equal(await page.getByText('Popular Recipes').count(),0)
   })
 
   await check('TP2: FIFA players and matches', async page => {
@@ -117,12 +137,12 @@ try {
 
   await check('Portfolio: links to mini-projects', async page => {
     await page.goto(base + '/portfolio/', {waitUntil:'domcontentloaded'})
-    await page.getByText('GameVault').waitFor()
+    await page.getByText('GameVault').waitFor()\n    await page.getByRole('link', {name:/Open Instagram Reels/}).waitFor()\n    assert.equal(await page.locator('a[href="/social/"]').count(), 1)
     assert.equal(await page.locator('a[href*="github.com"]').count(), 0)
   })
 
   await check('Reels: app renders', async page => {
-    await page.goto(base + '/reels/', {waitUntil:'domcontentloaded'})
+    await page.goto(base + '/social/', {waitUntil:'domcontentloaded'})
     assert.ok((await page.locator('body').innerText()).trim().length > 10)
   })
 } finally {
