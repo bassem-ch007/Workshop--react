@@ -36,7 +36,7 @@ npm run dev -w @workshop/portfolio
 npm run build
 ```
 
-The **Vercel static build** produces `dist/` with the portal and independent frontend routes `/tp1/` through `/tp7/`, `/reels/`, and `/portfolio/`. TP8 (Express/EJS) and MERN (Express/MongoDB) remain in this repository for **local execution with Docker Compose**, not in the Vercel output. The portal and portfolio link to their GitHub source rather than claiming that the live backends exist.
+The **Vercel static build** produces `dist/` with the portal, TP1 landing (`/tp1/`) and three independent TP1 application routes (`/tp1/student-space/`, `/tp1/tasty-moments/`, `/tp1/my-store/`), the other frontend routes `/tp2/` through `/tp7/`, Instagram Reels at `/social/` (legacy `/reels/` redirects there), and `/portfolio/`. TP8 (Express/EJS) and MERN (Express/MongoDB) remain in this repository for **local execution with Docker Compose**, not in the Vercel output. The portal and portfolio link to their GitHub source rather than claiming that the live backends exist.
 
 ## MERN
 
