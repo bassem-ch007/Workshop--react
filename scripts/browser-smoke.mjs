@@ -135,10 +135,18 @@ try {
     assert.equal(await page.getByText('Alice Example').count(), 0)
   })
 
-  await check('Portfolio: links to mini-projects', async page => {
+  await check('Portfolio: hero, contacts, workshop and MERN', async page => {
     await page.goto(base + '/portfolio/', {waitUntil:'domcontentloaded'})
-    await page.getByText('GameVault').waitFor()\n    await page.getByRole('link', {name:/Open Instagram Reels/}).waitFor()\n    assert.equal(await page.locator('a[href="/social/"]').count(), 1)
-    assert.equal(await page.locator('a[href*="github.com"]').count(), 0)
+    await page.getByRole('heading', {name:/Hi, I'm Bassem/}).waitFor()
+    await page.getByRole('link', {name:/Connect on LinkedIn/}).waitFor()
+    await page.getByRole('link', {name:/GitHub/}).first().waitFor()
+    await page.getByRole('link', {name:/Send an email/}).waitFor()
+    await page.getByText('Northstar · MERN').waitFor()
+    await page.getByText('GameVault').waitFor()
+    await page.getByRole('link', {name:/Open Instagram Reels/}).waitFor()
+    assert.equal(await page.locator('a[href="/social/"]').count(), 1)
+    assert.ok(await page.locator('a[href="https://github.com/bassem-ch007"]').count() >= 1)
+    assert.ok(await page.locator('a[href="mailto:bassem.charfi007@gmail.com"]').count() >= 1)
   })
 
   await check('Reels: app renders', async page => {
