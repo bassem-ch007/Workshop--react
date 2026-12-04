@@ -39,19 +39,6 @@ const guides = {
   }
 }
 
-// Sample data exists only in demo mode. Connected mode always reads MongoDB.
-const sample = {
-  trees: [
-    { _id: 'sample-tree-1', name: 'Chemlali', origin: 'Tunisia', use: 'Olive oil', harvestSeason: 'Autumn to winter', description: 'A widely grown Tunisian olive variety, appreciated for oil production.', careTips: 'Provide sunlight, manage water carefully and prune according to the tree’s growth.' },
-    { _id: 'sample-tree-2', name: 'Chetoui', origin: 'Northern Tunisia', use: 'Olive oil', harvestSeason: 'Autumn to winter', description: 'A variety grown in northern Tunisia, known for its distinctive olive oil.', careTips: 'Observe the canopy and keep the tree healthy with appropriate seasonal care.' },
-    { _id: 'sample-tree-3', name: 'Arbequina', origin: 'Spain', use: 'Olive oil', harvestSeason: 'Autumn', description: 'A compact variety cultivated in many olive-growing regions.', careTips: 'Provide good drainage and use careful pruning to shape young trees.' }
-  ],
-  techniques: [
-    { _id: 'sample-tech-1', title: 'Formative pruning', type: 'Pruning', bestSeason: 'During suitable dormant periods', difficulty: 'Beginner', tools: 'Clean pruning shears', steps: '1. Observe the young tree.\n2. Choose a balanced framework.\n3. Remove only unnecessary shoots.', benefits: 'Helps establish a strong, open structure.' },
-    { _id: 'sample-tech-2', title: 'Cleft grafting', type: 'Grafting', bestSeason: 'When the rootstock is active, according to local conditions', difficulty: 'Advanced', tools: 'Clean grafting knife and grafting tape', steps: '1. Select compatible, healthy plant material.\n2. Prepare the cut with care.\n3. Align the cambium and secure the graft.', benefits: 'Can join a chosen olive variety to a suitable rootstock.' }
-  ]
-}
-
 function Picture({ item, kind }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => setFailed(false), [item.image])
@@ -77,7 +64,7 @@ function FormField({ field, value, onChange }) {
   </label>
 }
 
-function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
+function CollectionPage({ kind }) {
   const dispatch = useDispatch()
   const state = useSelector(store => store[kind])
   const service = kind === 'trees' ? trees : techniques
@@ -88,11 +75,11 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
   const [search, setSearch] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const items = demo ? demoData : state.items
+  const items = state.items
 
   useEffect(() => {
-    if (!demo) dispatch(service.load())
-  }, [demo, dispatch, service])
+    dispatch(service.load())
+  }, [dispatch, service])
 
   function openForm(item) {
     setEditing(item || {})
@@ -110,8 +97,7 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
     delete values.updatedAt
     delete values.__v
     try {
-      if (demo) onDemoSave(kind, editing?._id, values)
-      else await dispatch(editing?._id
+      await dispatch(editing?._id
         ? service.edit({ id: editing._id, values })
         : service.add(values)).unwrap()
       setEditing(null)
@@ -127,8 +113,7 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
     if (!window.confirm('Delete ' + name + '?')) return
     setError('')
     try {
-      if (demo) onDemoDelete(kind, item._id)
-      else await dispatch(service.remove(item._id)).unwrap()
+      await dispatch(service.remove(item._id)).unwrap()
     } catch (err) {
       setError(err?.message || 'Could not delete.')
     }
@@ -157,8 +142,8 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
       </div>}
     </div>
 
-    {!demo && state.status === 'loading' && <p className="notice">Opening the notebook…</p>}
-    {!demo && state.status === 'failed' && <div className="notice error">Cannot reach the MERN API. Check MongoDB, Express and VITE_API_URL. <button onClick={() => dispatch(service.load())}>Retry</button></div>}
+    {state.status === 'loading' && <p className="notice">Opening the notebook…</p>}
+    {state.status === 'failed' && <div className="notice error">Cannot reach the MERN API. Check MongoDB, Express and VITE_API_URL. <button onClick={() => dispatch(service.load())}>Retry</button></div>}
     {error && editing === null && <p className="notice error" role="alert">{error}</p>}
 
     <div className="storybook-grid">
@@ -169,8 +154,9 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
           <h2>{item.name || item.title}</h2>
           <p className="card-sub">{kind === 'trees' ? '📍 ' + item.origin : '🗓 ' + item.bestSeason}</p>
           <p>{kind === 'trees' ? item.description : item.benefits}</p>
+          {item.imageSource && <a className="photo-credit" href={item.imageSource} target="_blank" rel="noreferrer">Photo source &amp; license ↗</a>}
           <details>
-            <summary>Read the field notes</summary>
+            <summary>{kind === 'trees' ? 'Read the field notes' : 'Read the step-by-step story'}</summary>
             {kind === 'trees' ? <div className="details-copy"><strong>Harvest:</strong> {item.harvestSeason}<br/><strong>Care:</strong> {item.careTips}</div>
               : <div className="details-copy"><strong>Tools:</strong> {item.tools}<br/><strong>Steps:</strong><p className="steps">{item.steps}</p></div>}
           </details>
@@ -204,7 +190,7 @@ function CollectionPage({ kind, demo, demoData, onDemoSave, onDemoDelete }) {
   </section>
 }
 
-function Home({ demo, data, counts }) {
+function Home({ counts }) {
   return <section className="home">
     <div className="hero">
       <div className="hero-copy">
@@ -231,7 +217,7 @@ function Home({ demo, data, counts }) {
       <Link to="/trees" className="chapter-card"><span>🌳</span><small>CHAPTER 01</small><h3>Olive varieties</h3><p>Get to know the trees, their origins, their harvests and the care they need.</p><strong>Meet the trees →</strong></Link>
       <Link to="/techniques" className="chapter-card"><span>✂️</span><small>CHAPTER 02</small><h3>Pruning & grafting</h3><p>A notebook of simple explanations, tools and step-by-step techniques.</p><strong>Read the notebook →</strong></Link>
     </div>
-    <p className="book-count">{demo ? data.trees.length : counts.trees} tree varieties · {demo ? data.techniques.length : counts.techniques} techniques in the book</p>
+    <p className="book-count">{counts.trees} tree varieties · {counts.techniques} techniques in the book</p>
   </section>
 }
 
@@ -252,32 +238,15 @@ function About() {
 }
 
 export default function App() {
-  const [demo, setDemo] = useState(!import.meta.env.VITE_API_URL)
-  const [demoData, setDemoData] = useState(sample)
   const dispatch = useDispatch()
-  useEffect(() => {
-    if (!demo) {
-      dispatch(trees.load())
-      dispatch(techniques.load())
-    }
-  }, [demo, dispatch])
   const counts = useSelector(state => ({
     trees: state.trees.items.length,
     techniques: state.techniques.items.length
   }))
-
-  function demoSave(kind, id, values) {
-    setDemoData(prev => ({
-      ...prev,
-      [kind]: id
-        ? prev[kind].map(item => item._id === id ? { ...item, ...values } : item)
-        : [{ ...values, _id: crypto.randomUUID() }, ...prev[kind]]
-    }))
-  }
-
-  function demoDelete(kind, id) {
-    setDemoData(prev => ({ ...prev, [kind]: prev[kind].filter(item => item._id !== id) }))
-  }
+  useEffect(() => {
+    dispatch(trees.load())
+    dispatch(techniques.load())
+  }, [dispatch])
 
   return <div className="olive-app">
     <header className="topbar"><div className="inner nav-inner">
@@ -288,19 +257,15 @@ export default function App() {
         <NavLink to="/techniques">Techniques</NavLink>
         <NavLink to="/about">About</NavLink>
       </nav>
-      <span className="mode">{demo ? 'Demo book' : 'Connected to MongoDB'}</span>
+      <span className="mode">Connected to MongoDB</span>
     </div></header>
     <main className="inner">
       <Routes>
-        <Route path="/" element={<Home demo={demo} data={demoData} counts={counts} />} />
-        <Route path="/trees" element={<CollectionPage kind="trees" demo={demo} demoData={demoData.trees} onDemoSave={demoSave} onDemoDelete={demoDelete} />} />
-        <Route path="/techniques" element={<CollectionPage kind="techniques" demo={demo} demoData={demoData.techniques} onDemoSave={demoSave} onDemoDelete={demoDelete} />} />
+        <Route path="/" element={<Home counts={counts} />} />
+        <Route path="/trees" element={<CollectionPage kind="trees" />} />
+        <Route path="/techniques" element={<CollectionPage kind="techniques" />} />
         <Route path="/about" element={<About />} />
       </Routes>
-      {import.meta.env.VITE_API_URL && <div className="mode-switch">
-        <button onClick={() => setDemo(value => !value)}>{demo ? 'Use MongoDB backend' : 'Try sample book'}</button>
-        <small>{demo ? 'Sample edits disappear after refresh.' : 'Changes are saved to MongoDB.'}</small>
-      </div>}
     </main>
     <footer><div className="inner footer-inner"><strong>🌿 The Little Olive Book</strong><span>Made with curiosity, sunshine and MERN.</span></div></footer>
   </div>
