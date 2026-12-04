@@ -20,24 +20,24 @@ async function check(name, fn) {
 
 try {
   await check('Portal: entrypoint and links', async page => {
-    await page.goto(base + '/')
+    await page.goto(base + '/', {waitUntil:'domcontentloaded'})
     await assert.doesNotReject(async () => page.locator('a[href="/tp1/"]').first().waitFor())
   })
 
   await check('TP1: exercises and mini-store', async page => {
-    await page.goto(base + '/tp1/')
+    await page.goto(base + '/tp1/', {waitUntil:'domcontentloaded'})
     await assert.doesNotReject(async () => page.getByText('My Student Space').first().waitFor())
     await assert.doesNotReject(async () => page.getByText('Mini Store').first().waitFor())
   })
 
   await check('TP2: FIFA players and matches', async page => {
-    await page.goto(base + '/tp2/?ex=4')
+    await page.goto(base + '/tp2/?ex=4', {waitUntil:'domcontentloaded'})
     await page.getByText('Featured players').waitFor()
     await page.getByText('Matchday', { exact: true }).first().waitFor()
   })
 
   await check('TP3: category filter, likes and theme', async page => {
-    await page.goto(base + '/tp3/')
+    await page.goto(base + '/tp3/', {waitUntil:'domcontentloaded'})
     await page.getByRole('button', {name:'Burgers'}).click()
     assert.equal(await page.locator('.product-card').count(), 2)
     await page.locator('.like-button').first().click()
@@ -47,7 +47,7 @@ try {
   })
 
   await check('TP4: combined filters and destination creation', async page => {
-    await page.goto(base + '/tp4/')
+    await page.goto(base + '/tp4/', {waitUntil:'domcontentloaded'})
     await page.getByLabel('Search destination by title').fill('Bali')
     await page.getByLabel('Minimum rating').selectOption('4')
     assert.equal(await page.locator('.destination-card').count(), 1)
@@ -63,7 +63,7 @@ try {
   })
 
   await check('TP5: routing, details, price and contact', async page => {
-    await page.goto(base + '/tp5/')
+    await page.goto(base + '/tp5/', {waitUntil:'domcontentloaded'})
     await page.getByRole('link', {name:/Explore destinations/}).first().click()
     await page.getByRole('link', {name:/View details/}).first().click()
     assert.match(page.url(), /\/tp5\/destinations\/\d/)
@@ -74,7 +74,7 @@ try {
   })
 
   await check('TP6: Redux CRUD form opens', async page => {
-    await page.goto(base + '/tp6/')
+    await page.goto(base + '/tp6/', {waitUntil:'domcontentloaded'})
     await page.getByRole('button', {name:/Add a new game/}).click()
     await page.getByLabel('Game title').fill('Browser Smoke Game')
     await page.getByLabel('Price ($)', {exact:true}).fill('12.5')
@@ -89,7 +89,7 @@ try {
         {id:2,name:'Bob Example',email:'bob@example.org',phone:'456',address:{city:'Sfax'},company:{name:'Sample Co'}}
       ])
     }))
-    await page.goto(base + '/tp7/')
+    await page.goto(base + '/tp7/', {waitUntil:'domcontentloaded'})
     await page.getByText('Alice Example').waitFor()
     await page.getByPlaceholder('Search by name…').fill('Bob')
     await page.getByText('Bob Example').waitFor()
@@ -97,25 +97,25 @@ try {
   })
 
   await check('TP8: static entrypoint is clearly not an API', async page => {
-    await page.goto(base + '/tp8/')
+    await page.goto(base + '/tp8/', {waitUntil:'domcontentloaded'})
     assert.match((await page.locator('body').innerText()).toLowerCase(), /express/)
   })
 
   await check('MERN: explicit demo mode and navigation', async page => {
-    await page.goto(base + '/mern/')
+    await page.goto(base + '/mern/', {waitUntil:'domcontentloaded'})
     await page.getByText('Demo mode').first().waitFor()
     await page.getByRole('link', {name:'People'}).click()
     await page.getByText('Sarah Connor').waitFor()
   })
 
   await check('Portfolio: links to mini-projects', async page => {
-    await page.goto(base + '/portfolio/')
+    await page.goto(base + '/portfolio/', {waitUntil:'domcontentloaded'})
     await page.locator('a[href="/tp8/"]').waitFor()
     await page.locator('a[href="/mern/"]').waitFor()
   })
 
   await check('Reels: app renders', async page => {
-    await page.goto(base + '/reels/')
+    await page.goto(base + '/reels/', {waitUntil:'domcontentloaded'})
     assert.ok((await page.locator('body').innerText()).trim().length > 10)
   })
 } finally {
