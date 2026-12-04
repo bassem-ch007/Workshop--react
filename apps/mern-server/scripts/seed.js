@@ -14,10 +14,10 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A classic of central and southern Tunisia. Its small fruit is chiefly pressed for olive oil, and the trees are associated with dry Mediterranean landscapes.",
     "careTips": "Keep the canopy airy, protect healthy fruiting branches and adapt watering to local rainfall.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
-    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20branch.jpg?width=900",
-    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20branch.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree%20Testour.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree%20Testour.jpg",
+    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20vertes%2C%20fruit%20entier%20et%20coup%C3%A9.jpg?width=900",
+    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20vertes%2C%20fruit%20entier%20et%20coup%C3%A9.jpg"
   },
   {
     "name": "Chetoui",
@@ -26,8 +26,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A northern Tunisian variety known for robust, characterful olive oil. It is an important companion to Chemlali in the country’s olive-growing story.",
     "careTips": "Observe local frost and rain conditions. Prune with clean tools and avoid cutting too many productive branches at once.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B4%D8%AC%D8%B1%D8%A9%D8%B2%D9%8A%D8%AA%D9%88%D9%86.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:%D8%B4%D8%AC%D8%B1%D8%A9%D8%B2%D9%8A%D8%AA%D9%88%D9%86.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/An%20Olive%20tree.JPG?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:An%20Olive%20tree.JPG",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20fruit.JPG?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olive%20fruit.JPG"
   },
@@ -38,10 +38,10 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "An olive variety linked to the Oueslatia region of Tunisia, grown mainly for oil. It helps show the diversity beyond the two best-known Tunisian cultivars.",
     "careTips": "Choose a sunny site and tailor seasonal work to the orchard’s climate and tree age.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20plus%20grande%20oliver%20dans%20le%20monde%20avec%202500%20ans.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Le%20plus%20grande%20oliver%20dans%20le%20monde%20avec%202500%20ans.jpg",
-    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20fruit.JPG?width=900",
-    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olive%20fruit.JPG"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olivier%20%C3%A0%20Djerba.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olivier%20%C3%A0%20Djerba.jpg",
+    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20rouges%2C%20fruit%20entier%20et%20coup%C3%A9.jpg?width=900",
+    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20rouges%2C%20fruit%20entier%20et%20coup%C3%A9.jpg"
   },
   {
     "name": "Koroneiki",
@@ -50,8 +50,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "This Greek variety produces small olives prized for their aromatic oil. It is widely grown around the Mediterranean and beyond.",
     "careTips": "Allow light through the canopy, avoid waterlogged roots and prune according to the growing system.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Koroneiki-Olive-Tree-Sitia-Crete-Greece.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Koroneiki-Olive-Tree-Sitia-Crete-Greece.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Koroneiki%20olive%20tree%20in%20Tunisia.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Koroneiki%20olive%20tree%20in%20Tunisia.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Koroneiki-Olives-Sitia-Crete-1.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Koroneiki-Olives-Sitia-Crete-1.jpg"
   },
@@ -62,8 +62,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A small-fruited cultivar originating in Catalonia. It is popular in modern olive orchards and often produces a mild, fruity oil.",
     "careTips": "Manage irrigation carefully and keep the canopy in balance; compact trees still need adequate light.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20grove.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20grove.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Arbequina%2024J%2007.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Arbequina%2024J%2007.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20arbequines006.JPG?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20arbequines006.JPG"
   },
@@ -74,8 +74,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "An important Spanish olive-oil cultivar, particularly associated with Jaén. Its oils often have a strong green, peppery character.",
     "careTips": "Remove unhealthy wood and maintain airflow. Match pruning intensity to the tree’s age and crop load.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Los%20Navalmorales%202022%2010.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Los%20Navalmorales%202022%2010.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Picual%20Ja%C3%A9n02.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Picual%20Ja%C3%A9n02.jpg"
   },
@@ -86,8 +86,8 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A well-known Andalusian olive grown for both oil and table olives. Its name refers to the pale appearance of its leaves.",
     "careTips": "Watch fruit development and avoid over-pruning mature branches.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20Trees.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20Trees.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20Trees%20in%20Pelion%2C%20Greece.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20Trees%20in%20Pelion%2C%20Greece.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20on%20tree.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20on%20tree.jpg"
   },
@@ -110,8 +110,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A well-known Italian oil variety cultivated in Tuscany and other olive-growing areas. It is valued as one of the familiar names in Italian groves.",
     "careTips": "Encourage a healthy canopy and avoid unnecessary heavy cuts.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20trees%20in%20Italy.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20trees%20in%20Italy.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Cultivar%20leccino.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Cultivar%20leccino.jpg"
   },
@@ -122,8 +122,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "An elongated, dark table olive associated with Greece. The famous Kalamata style is valued for its rich texture after curing.",
     "careTips": "Care for fruit-bearing shoots and remember that raw olives generally require curing before eating.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20Trees.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20Trees.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/OliveTreefromGreece.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:OliveTreefromGreece.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Kalamataolives.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Kalamataolives.jpg"
   },
@@ -134,10 +134,10 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A round, fleshy Spanish table olive whose name means little apple. It is widely known as a green olive for curing and serving.",
     "careTips": "Monitor fruit quality closely and keep branches accessible for careful harvest.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
-    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20on%20tree.jpg?width=900",
-    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20on%20tree.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20Tree.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20Tree.jpg",
+    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Manzanilla%20olives.jpg?width=900",
+    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Manzanilla%20olives.jpg"
   },
   {
     "name": "Picholine",
@@ -146,8 +146,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A French variety known for firm green table olives and also used for oil. It is associated with the south of France.",
     "careTips": "Maintain sunlight and airflow and choose harvest timing according to intended use.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree%2C%20Thasos.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree%2C%20Thasos.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Picholine%20olives.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Picholine%20olives.jpg"
   },
@@ -158,10 +158,10 @@ const varieties = [
     "harvestSeason": "Autumn to winter",
     "description": "A traditional southern Italian cultivar associated with pronounced, often peppery olive oils.",
     "careTips": "Use moderate pruning to balance vegetative growth and fruiting wood.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20Trees.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20Trees.jpg",
-    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives%20on%20tree.jpg?width=900",
-    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Olives%20on%20tree.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree%20old.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree%20old.jpg",
+    "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Coratina%20at%20different%20stages%20of%20ripening.jpg?width=900",
+    "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Coratina%20at%20different%20stages%20of%20ripening.jpg"
   },
   {
     "name": "Nocellara del Belice",
@@ -170,8 +170,8 @@ const varieties = [
     "harvestSeason": "Autumn",
     "description": "A Sicilian variety appreciated for its large green table olives and also used for oil.",
     "careTips": "Protect fruit quality and adjust seasonal care to local harvest goals.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nocellara%20del%20Belice%20(uliveto).jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Nocellara%20del%20Belice%20(uliveto).jpg",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20tree.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Olive%20tree.jpg",
     "fruitImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Nocellara%20del%20Belice%20olives.jpg?width=900",
     "fruitImageSource": "https://commons.wikimedia.org/wiki/File:Nocellara%20del%20Belice%20olives.jpg"
   }
@@ -207,8 +207,8 @@ const methods = [
     "tools": "Clean pruning shears and a small pruning saw",
     "benefits": "Keeps the tree manageable without drastic changes.",
     "steps": "The orchard keeper visits an established tree at the end of a growing cycle.\nLook for broken, diseased or rubbing branches.\nClean and disinfect tools between diseased trees.\nRemove small unwanted shoots and a limited amount of crowded growth.\nStep back to check light, shape and fruiting branches before finishing.",
-    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potatura%20olivi%20con%20forbici.jpg?width=900",
-    "imageSource": "https://commons.wikimedia.org/wiki/File:Potatura%20olivi%20con%20forbici.jpg"
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Poda%20olivo.jpg?width=900",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Poda%20olivo.jpg"
   },
   {
     "title": "Renewal pruning",
