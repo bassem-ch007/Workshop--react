@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, Send } from 'lucide-react'
+import { ChevronUp, ChevronDown } from 'lucide-react'
 import Sidebar from './components/Sidebar'
 import Reel from './components/Reel'
 import './App.css'
@@ -37,15 +37,6 @@ function App() {
           <ChevronDown size={24} />
         </button>
       </div>
-      <button type="button" className="messages-button" aria-label="Messages">
-        <Send size={24} />
-        <span>Messages</span>
-        <span className="message-avatars" aria-hidden="true">
-          {reels.map((item) => (
-            <img key={item.id} src={item.avatar} alt="" />
-          ))}
-        </span>
-      </button>
     </>
   )
 }
