@@ -51,6 +51,7 @@ jobs:
           for app in tp1 tp2 tp3 tp4 tp5 tp6 tp7 social portfolio; do test -f "dist/$app/index.html"; done
           test ! -d dist/tp8
           test ! -d dist/mern
+          for project in student-space tasty-moments my-store; do test -f "dist/tp1/$project/index.html"; done
           test -f dist/tp1/logo.png
           test -f dist/tp3/images/burger.jpg
           test -f dist/social/videos/reel1.mp4
