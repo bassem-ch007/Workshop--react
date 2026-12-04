@@ -26,3 +26,31 @@ test('GET /shop renders conditional EJS page',async()=>{
  const html=await res.text()
  assert.match(html,/boutique est actuellement (ouverte|fermée)/)
 })
+
+test('GET / renders the EJS landing page',async()=>{
+ const response=await fetch(base()+'/')
+ assert.equal(response.status,200)
+ const html=await response.text()
+ assert.match(html,/Express Workshop/i)
+})
+
+test('GET /shop renders EJS HTML with the course message',async()=>{
+ const response=await fetch(base()+'/shop')
+ assert.match(response.headers.get('content-type'),/text\/html/)
+ const html=await response.text()
+ assert.match(html,/boutique est actuellement (ouverte|fermée)/)
+})
+
+test('unknown routes return 404 JSON',async()=>{
+ const response=await fetch(base()+'/missing')
+ assert.equal(response.status,404)
+ assert.equal((await response.json()).error,'Route not found')
+})
+
+test('malformed JSON returns 400 without crashing',async()=>{
+ const response=await fetch(base()+'/api/users',{
+  method:'POST',headers:{'Content-Type':'application/json'},body:'{not-json'
+ })
+ assert.equal(response.status,400)
+ assert.equal((await response.json()).error,'Invalid JSON')
+})
