@@ -48,13 +48,13 @@ jobs:
       - name: Verify all outputs
         run: |
           test -f dist/index.html
-          for app in tp1 tp2 tp3 tp4 tp5 tp6 tp7 reels portfolio; do test -f "dist/$app/index.html"; done
+          for app in tp1 tp2 tp3 tp4 tp5 tp6 tp7 social portfolio; do test -f "dist/$app/index.html"; done
           test ! -d dist/tp8
           test ! -d dist/mern
           test -f dist/tp1/logo.png
           test -f dist/tp3/images/burger.jpg
-          test -f dist/reels/videos/reel1.mp4
-          test -f dist/reels/videos/reel2.mp4
+          test -f dist/social/videos/reel1.mp4
+          test -f dist/social/videos/reel2.mp4
       - name: Install Chromium browser runner
         run: |
           npm install --no-save --no-audit --no-fund playwright
