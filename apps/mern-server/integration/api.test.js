@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const mongoose = require('mongoose')
 
 const database = process.env.MONGODB_URI
-if (!database) throw new Error('MONGODB_URI must refer to an isolated integration-test database')
+if (!database || !new URL(database).pathname.endsWith('/workshop_integration_test')) throw new Error('MONGODB_URI must point to workshop_integration_test only')
 process.env.PORT = '0'
 process.env.CORS_ORIGIN = 'http://localhost:5173'
 const { start } = require('../server')
