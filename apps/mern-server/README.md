@@ -1,15 +1,26 @@
-# The Little Olive Book — Express/Mongoose API
+# The Little Olive Book — Express API
 
-Two CRUD endpoints (the generic router is shared):
+Single MongoDB-backed API. No demo backend or separate fake mode.
 
-| Endpoint | Model | MongoDB collection |
+| Route | Model | Collection |
 | --- | --- | --- |
 | `/api/mern/trees` | `OliveTree` | `olivetrees` |
 | `/api/mern/techniques` | `Technique` | `techniques` |
+| `/api/mern/health` | MongoDB connection status | — |
 
-Each endpoint supports `GET /`, `GET /:id`, `POST /`, `PUT /:id`, and `DELETE /:id`. Health check: `GET /api/mern/health`.
+Each CRUD endpoint supports `GET /`, `GET /:id`, `POST /`, `PUT /:id` and `DELETE /:id`.
 
-Copy `apps/mern-server/.env.example` to `.env`. The example contains the Docker MongoDB command as a comment, plus:
+## Setup
+
+```bash
+cd ~/projects/Workshop--react
+cp -n apps/mern-server/.env.example apps/mern-server/.env
+docker start workshop-mongo
+npm run seed -w @workshop/mern-server
+npm run dev -w @workshop/mern-server
+```
+
+The Docker creation command is documented inside `.env.example`. Keep all runtime configuration in `.env`:
 
 ```ini
 PORT=5001
@@ -17,13 +28,17 @@ MONGODB_URI=mongodb://127.0.0.1:27017/workshop
 CORS_ORIGIN=http://localhost:5173
 ```
 
-Run from the repository root:
+The **seed** command inserts 14 olive varieties and 7 techniques when their respective collections are empty. It is safe to run again against an existing nonempty collection: it skips it. It does not drop any collection or modify the old `users` and `products` data.
+
+The seed photographs link to Wikimedia Commons; `imageSource` identifies the original file and its photo/license information. Some images represent olive trees generally, not the exact cultivar.
+
+## Checks
 
 ```bash
-docker start workshop-mongo
-npm run dev -w @workshop/mern-server
+curl http://localhost:5001/api/mern/health
+curl http://localhost:5001/api/mern/trees
+curl http://localhost:5001/api/mern/techniques
+npm run test -w @workshop/mern-server
 ```
 
-Check using `curl http://localhost:5001/api/mern/health`.
-
-The previous users/products MongoDB records remain untouched. The application does not need them and does not serve the old endpoints. No authentication is included; keep the API local.
+The optional MongoDB integration tests require a separate disposable `workshop_integration_test` URI. They must never run against `workshop`. This API is for local learning and has no authentication.
