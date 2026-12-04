@@ -35,3 +35,24 @@ test('technique validates type and difficulty', async () => {
   await assert.rejects(new Technique({ ...sample, type: 'Other' }).validate(), /type/)
   await assert.rejects(new Technique({ ...sample, difficulty: 'Impossible' }).validate(), /difficulty/)
 })
+
+test('olive variety accepts separate tree and fruit photos', async () => {
+  const tree = new OliveTree({
+    name: 'Koroneiki', origin: 'Greece', use: 'Olive oil',
+    harvestSeason: 'Autumn', description: 'An olive variety.',
+    careTips: 'Keep a healthy canopy.',
+    image: 'https://example.org/tree.jpg',
+    fruitImage: 'https://example.org/fruit.jpg'
+  })
+  await tree.validate()
+  assert.notEqual(tree.image, tree.fruitImage)
+})
+
+test('seeded technique stories contain real line breaks', () => {
+  const { methods } = require('../scripts/seed')
+  assert.equal(methods.length, 7)
+  for (const item of methods) {
+    assert.ok(item.steps.includes('\n'), item.title + ' should have separate steps')
+    assert.ok(!item.steps.includes('\\n'), item.title + ' should not contain visible \\n')
+  }
+})
