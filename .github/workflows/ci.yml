@@ -39,3 +39,11 @@ jobs:
           test -f dist/tp3/images/burger.jpg
           test -f dist/reels/videos/reel1.mp4
           test -f dist/reels/videos/reel2.mp4
+      - name: Install Chromium browser runner
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: |
+          python3 -m http.server 4173 --directory dist >/tmp/workshop-http.log 2>&1 &
+          node scripts/browser-smoke.mjs
