@@ -30,6 +30,9 @@ app.get('/', (req, res) => {
       <a href="/shop"><strong>GET /shop</strong><span>Afficher la vue EJS selon l'heure ↗</span></a>
     </div>
     <p class="hint">Ajoutez un utilisateur avec curl ou Postman (POST /api/users), puis actualisez la liste.</p>
+    <pre class="curl-example"><code>curl -X POST http://localhost:5000/api/users \\
+  -H 'Content-Type: application/json' \\
+  -d '{"name":"Ahmed","email":"ahmed@gmail.com","age":22}'</code></pre>
   </main>
 </body>
 </html>`)
