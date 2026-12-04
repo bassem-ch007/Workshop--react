@@ -7,7 +7,8 @@ const oliveTreeSchema = new mongoose.Schema({
   harvestSeason: { type: String, required: true, trim: true },
   description: { type: String, required: true, trim: true },
   careTips: { type: String, required: true, trim: true },
-  image: { type: String, default: '' }
+  image: { type: String, default: '' },
+  imageSource: { type: String, default: '' }
 }, { timestamps: true })
 
 module.exports = mongoose.model('OliveTree', oliveTreeSchema)
