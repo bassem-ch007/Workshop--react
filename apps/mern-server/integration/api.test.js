@@ -85,3 +85,21 @@ test('CORS allows configured frontend origin', async () => {
   const response = await fetch(base + '/health', { headers: { origin: 'http://localhost:5173' } })
   assert.equal(response.headers.get('access-control-allow-origin'), 'http://localhost:5173')
 })
+
+
+test('API accepts embedded Base64 JPEG images in CRUD requests', async () => {
+  const photo = 'data:image/jpeg;base64,' + Buffer.alloc(280 * 1024, 1).toString('base64')
+  const payload = {
+    name: 'Image test olive', origin: 'Tunisia', use: 'Olive oil',
+    harvestSeason: 'Autumn', description: 'Base64 storage check',
+    careTips: 'Prune carefully', image: photo, fruitImage: photo
+  }
+  const created = await request('/trees/', 'POST', payload)
+  assert.equal(created.status, 201)
+  assert.equal(created.data.item.image, photo)
+  const id = created.data.item._id
+  const updated = await request('/trees/' + id, 'PUT', { image: photo })
+  assert.equal(updated.status, 200)
+  assert.equal(updated.data.item.image, photo)
+  assert.equal((await request('/trees/' + id, 'DELETE')).status, 200)
+})
