@@ -11,7 +11,7 @@ const port = Number(process.env.PORT || 5001)
 const origin = process.env.CORS_ORIGIN || 'http://localhost:5173'
 
 app.use(cors({ origin: origin.split(',').map(value => value.trim()) }))
-app.use(express.json({ limit: '30kb' }))
+app.use(express.json({ limit: '256kb' }))
 
 app.get('/api/mern/health', (req, res) => {
   res.json({ status: mongoose.connection.readyState === 1 ? 'ok' : 'disconnected' })
@@ -25,7 +25,7 @@ app.use('/api/mern/techniques', buildRouter(Technique, [
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }))
 app.use((err, req, res, next) => {
   res.status(err.status || 500).json({
-    error: err.type === 'entity.parse.failed' ? 'Invalid JSON' : 'Request failed'
+    error: err.type === 'entity.parse.failed' ? 'Invalid JSON' : err.type === 'entity.too.large' ? 'Request is too large. Enter image URLs rather than Base64 image data.' : 'Request failed'
   })
 })
 
