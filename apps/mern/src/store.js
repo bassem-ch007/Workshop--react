@@ -1,23 +1,33 @@
 import { configureStore, createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import api from './api.js'
 
+const apiError = error => error.response?.data?.error || error.message || 'Request failed'
+
 // Shared CRUD logic for the two MongoDB collections.
 function collection(name) {
-  const load = createAsyncThunk(name + '/load', async () => {
-    const { data } = await api.get('/' + name)
-    return data.items
+  const load = createAsyncThunk(name + '/load', async (_, { rejectWithValue }) => {
+    try {
+      const { data } = await api.get('/' + name)
+      return data.items
+    } catch (error) { return rejectWithValue(apiError(error)) }
   })
-  const add = createAsyncThunk(name + '/add', async values => {
-    const { data } = await api.post('/' + name, values)
-    return data.item
+  const add = createAsyncThunk(name + '/add', async (values, { rejectWithValue }) => {
+    try {
+      const { data } = await api.post('/' + name, values)
+      return data.item
+    } catch (error) { return rejectWithValue(apiError(error)) }
   })
-  const edit = createAsyncThunk(name + '/edit', async ({ id, values }) => {
-    const { data } = await api.put('/' + name + '/' + id, values)
-    return data.item
+  const edit = createAsyncThunk(name + '/edit', async ({ id, values }, { rejectWithValue }) => {
+    try {
+      const { data } = await api.put('/' + name + '/' + id, values)
+      return data.item
+    } catch (error) { return rejectWithValue(apiError(error)) }
   })
-  const remove = createAsyncThunk(name + '/remove', async id => {
-    await api.delete('/' + name + '/' + id)
-    return id
+  const remove = createAsyncThunk(name + '/remove', async (id, { rejectWithValue }) => {
+    try {
+      await api.delete('/' + name + '/' + id)
+      return id
+    } catch (error) { return rejectWithValue(apiError(error)) }
   })
 
   const slice = createSlice({
@@ -33,7 +43,7 @@ function collection(name) {
         })
         .addCase(load.rejected, (state, action) => {
           state.status = 'failed'
-          state.error = action.error.message
+          state.error = action.payload || action.error.message
         })
         .addCase(add.fulfilled, (state, action) => { state.items.unshift(action.payload) })
         .addCase(edit.fulfilled, (state, action) => {
