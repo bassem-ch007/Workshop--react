@@ -79,8 +79,13 @@ function Editor({ kind, item, onClose }) {
     const photoFields = kind === 'trees'
       ? ['image', 'fruitImage', 'imageSource', 'fruitImageSource']
       : ['image', 'imageSource']
-    if (photoFields.some(field => /^data:/i.test(values[field].trim()))) {
+    if (photoFields.some(field => /^data:/i.test(String(values[field]).trim()))) {
       setError('Images must be public http(s) URLs, not Base64 data. Upload the image to an image host and paste its URL, or leave the optional field empty.')
+      setSaving(false)
+      return
+    }
+    if (photoFields.some(field => values[field].trim() && !/^https?:\/\//i.test(values[field].trim()))) {
+      setError('Photo fields accept only http:// or https:// links. Leave them blank if you have no hosted photo URL.')
       setSaving(false)
       return
     }
@@ -88,7 +93,7 @@ function Editor({ kind, item, onClose }) {
       await dispatch(item?._id ? service.edit({ id: item._id, values }) : service.add(values)).unwrap()
       onClose()
     } catch (err) {
-      setError(err?.message || 'Unable to save this entry.')
+      setError(typeof err === 'string' ? err : err?.message || 'Unable to save this entry.')
     } finally {
       setSaving(false)
     }
@@ -111,7 +116,7 @@ function Editor({ kind, item, onClose }) {
             </select>
             : type === 'textarea'
               ? <textarea rows="4" required value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />
-              : <input type={type === 'url' ? 'url' : 'text'} required={type !== 'url'} value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />}
+              : <input type="text" required={type !== 'url'} value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />}
         </label>)}
         {error && <p role="alert" className="notice error">{error}</p>}
         <div className="form-actions">
