@@ -76,6 +76,14 @@ function Editor({ kind, item, onClose }) {
     setSaving(true)
     setError('')
     const values = Object.fromEntries(cfg.fields.map(([key]) => [key, form[key] ?? '']))
+    const photoFields = kind === 'trees'
+      ? ['image', 'fruitImage', 'imageSource', 'fruitImageSource']
+      : ['image', 'imageSource']
+    if (photoFields.some(field => /^data:/i.test(values[field].trim()))) {
+      setError('Images must be public http(s) URLs, not Base64 data. Upload the image to an image host and paste its URL, or leave the optional field empty.')
+      setSaving(false)
+      return
+    }
     try {
       await dispatch(item?._id ? service.edit({ id: item._id, values }) : service.add(values)).unwrap()
       onClose()
