@@ -15,8 +15,8 @@ const library = {
       ['harvestSeason', 'Harvest season'],
       ['description', 'Variety story', 'textarea'],
       ['careTips', 'Growing and care notes', 'textarea'],
-      ['image', 'Tree photo URL', 'url'],
-      ['fruitImage', 'Olive fruit photo URL', 'url'],
+      ['image', 'Tree photo (URL, Base64 or file)', 'url'],
+      ['fruitImage', 'Olive fruit photo (URL, Base64 or file)', 'url'],
       ['imageSource', 'Tree photo credit URL', 'url'],
       ['fruitImageSource', 'Fruit photo credit URL', 'url']
     ],
@@ -34,7 +34,7 @@ const library = {
       ['tools', 'Tools needed'],
       ['steps', 'Story and steps — one step per line', 'textarea'],
       ['benefits', 'What this technique achieves', 'textarea'],
-      ['image', 'Guide photo URL', 'url'],
+      ['image', 'Guide photo (URL, Base64 or file)', 'url'],
       ['imageSource', 'Photo credit URL', 'url']
     ],
     initial: { title: '', type: 'Pruning', bestSeason: '', difficulty: 'Beginner', tools: '', steps: '', benefits: '', image: '', imageSource: '' }
@@ -60,7 +60,37 @@ function Photo({ src, alt, className = '' }) {
 }
 
 function Credit({ href }) {
-  return href ? <a className="photo-credit" href={href} target="_blank" rel="noreferrer">Photo details & credits ↗</a> : null
+  return /^https?:\/\//i.test(href || '') ? <a className="photo-credit" href={href} target="_blank" rel="noreferrer">Photo details & credits ↗</a> : null
+}
+
+// Keep uploaded pictures in the existing MongoDB image string fields.
+// Reduce oversized photos before converting them into data URLs so a regular
+// phone/camera image does not hit MongoDB's 16 MB document limit.
+function imageFileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) {
+      reject(new Error('Please choose an image file.'))
+      return
+    }
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('Unable to read the selected photo.'))
+    reader.onload = () => {
+      const image = new Image()
+      image.onerror = () => reject(new Error('Unable to decode the selected photo.'))
+      image.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(image.width, image.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.max(1, Math.round(image.width * scale))
+        canvas.height = Math.max(1, Math.round(image.height * scale))
+        const context = canvas.getContext('2d')
+        if (!context) return reject(new Error('Image processing is unavailable in this browser.'))
+        context.drawImage(image, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.8))
+      }
+      image.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  })
 }
 
 function Editor({ kind, item, onClose }) {
@@ -71,24 +101,25 @@ function Editor({ kind, item, onClose }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
+  async function selectPhoto(event, name) {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setError('')
+    try {
+      const dataUrl = await imageFileToDataUrl(file)
+      setForm(previous => ({ ...previous, [name]: dataUrl }))
+    } catch (err) {
+      setError(err.message || 'Unable to process this photo.')
+    } finally {
+      event.target.value = ''
+    }
+  }
+
   async function submit(event) {
     event.preventDefault()
     setSaving(true)
     setError('')
     const values = Object.fromEntries(cfg.fields.map(([key]) => [key, form[key] ?? '']))
-    const photoFields = kind === 'trees'
-      ? ['image', 'fruitImage', 'imageSource', 'fruitImageSource']
-      : ['image', 'imageSource']
-    if (photoFields.some(field => /^data:/i.test(String(values[field]).trim()))) {
-      setError('Images must be public http(s) URLs, not Base64 data. Upload the image to an image host and paste its URL, or leave the optional field empty.')
-      setSaving(false)
-      return
-    }
-    if (photoFields.some(field => values[field].trim() && !/^https?:\/\//i.test(values[field].trim()))) {
-      setError('Photo fields accept only http:// or https:// links. Leave them blank if you have no hosted photo URL.')
-      setSaving(false)
-      return
-    }
     try {
       await dispatch(item?._id ? service.edit({ id: item._id, values }) : service.add(values)).unwrap()
       onClose()
@@ -116,7 +147,12 @@ function Editor({ kind, item, onClose }) {
             </select>
             : type === 'textarea'
               ? <textarea rows="4" required value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />
-              : <input type="text" required={type !== 'url'} value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />}
+              : name === 'image' || name === 'fruitImage'
+                ? <>
+                  <input type="text" placeholder="Paste a photo URL or Base64 image data" value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />
+                  <input type="file" accept="image/*" aria-label={'Upload ' + label} onChange={event => selectPhoto(event, name)} />
+                </>
+                : <input type="text" required={type !== 'url'} value={form[name] ?? ''} onChange={event => setForm(prev => ({ ...prev, [name]: event.target.value }))} />}
         </label>)}
         {error && <p role="alert" className="notice error">{error}</p>}
         <div className="form-actions">
