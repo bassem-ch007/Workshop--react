@@ -15,7 +15,7 @@ function buildRouter(Model,fields) {
  router.post('/',async(req,res)=>{try{res.status(201).json({item:await Model.create(pick(req.body))})}catch(err){handle(err,res)}})
  router.put('/:id',validateId,async(req,res)=>{try{
    const update=pick(req.body)
-   const item=await Model.findByIdAndUpdate(req.params.id,{$set:update},{new:true,runValidators:true})
+   const item=await Model.findByIdAndUpdate(req.params.id,{$set:update},{returnDocument:'after',runValidators:true})
    if(!item)return res.status(404).json({error:'Not found'})
    res.json({item})
  }catch(err){handle(err,res)}})
