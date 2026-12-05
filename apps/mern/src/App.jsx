@@ -171,10 +171,18 @@ function CollectionPage({ kind, category }) {
   const [search, setSearch] = useState('')
   const [editing, setEditing] = useState(null)
   const [error, setError] = useState('')
-  const filtered = items.filter(item =>
-    (!category || item.type === category) &&
-    getTitle(item).toLowerCase().includes(search.trim().toLowerCase())
-  )
+  // Different record types must never leak across collection pages.
+  // Trees have a name; technique guides have a title and an explicit category.
+  const filtered = items.filter(item => {
+    if (kind === 'trees' && (typeof item.name !== 'string' || !item.name.trim())) return false
+    if (kind === 'techniques' && (
+      typeof item.title !== 'string' ||
+      !item.title.trim() ||
+      !['Pruning', 'Grafting'].includes(item.type)
+    )) return false
+    return (!category || item.type === category) &&
+      getTitle(item).toLowerCase().includes(search.trim().toLowerCase())
+  })
   const title = category === 'Pruning' ? 'Pruning the olive tree' : category === 'Grafting' ? 'The art of grafting' : library[kind].heading
 
   useEffect(() => { dispatch(service.load()) }, [dispatch, service])
@@ -312,8 +320,8 @@ export default function App() {
         <Route path="/" element={<Home counts={counts} />} />
         <Route path="/trees" element={<CollectionPage kind="trees" />} />
         <Route path="/trees/:id" element={<DetailPage kind="trees" />} />
-        <Route path="/pruning" element={<CollectionPage kind="techniques" category="Pruning" />} />
-        <Route path="/grafting" element={<CollectionPage kind="techniques" category="Grafting" />} />
+        <Route path="/pruning" element={<CollectionPage key="pruning" kind="techniques" category="Pruning" />} />
+        <Route path="/grafting" element={<CollectionPage key="grafting" kind="techniques" category="Grafting" />} />
         <Route path="/techniques/:id" element={<DetailPage kind="techniques" />} />
         <Route path="*" element={<section className="page"><h1>Lost in the grove?</h1><Link className="primary" to="/">Return home</Link></section>} />
       </Routes>
